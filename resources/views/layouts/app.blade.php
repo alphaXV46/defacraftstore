@@ -35,9 +35,7 @@
     <!-- Vite Assets (Core/Critical) includes Bootstrap & FontAwesome -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Deferred Non-Critical CSS -->
-    <link rel="stylesheet" href="{{ Vite::asset('resources/css/partials-header.css') }}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{ Vite::asset('resources/css/partials-footer.css') }}" media="print" onload="this.media='all'">
+
 
     <!-- Stack untuk CSS khusus per halaman -->
     @stack('styles')
@@ -50,20 +48,18 @@
 
     <!-- Flash Messages Modern -->
     @if(session('success'))
-        <div class="container mt-3">
-            <div class="alert alert-success alert-dismissible fade show slide-in-right" role="alert">
+        <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
+            <x-alert type="success" :autoDismiss="5000">
                 <strong>✓ Berhasil!</strong> {{ session('success') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
+            </x-alert>
         </div>
     @endif
 
     @if(session('error'))
-        <div class="container mt-3">
-            <div class="alert alert-danger alert-dismissible fade show slide-in-right" role="alert">
+        <div class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3">
+            <x-alert type="danger" :autoDismiss="5000">
                 <strong>✗ Error!</strong> {{ session('error') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
+            </x-alert>
         </div>
     @endif
 
@@ -74,53 +70,14 @@
 
     @include('partials.footer')
 
-    <!-- Toast Container -->
-    <div id="toastContainer" class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;"></div>
+    <!-- Global Toasts -->
+    <x-toast />
 
     <!-- AI Customer Service Chatbot -->
     @include('partials.chatbot')
 
     <!-- Global Scripts -->
     <script>
-        // Navbar scroll effect (Optimized to prevent forced reflow)
-        let isScrolled = false;
-        let ticking = false;
-        const navbar = document.querySelector('.navbar-modern');
-        
-        window.addEventListener('scroll', function() {
-            if (!navbar) return;
-            
-            if (!ticking) {
-                window.requestAnimationFrame(function() {
-                    const currentScrollY = window.scrollY; // DOM Read phase
-                    
-                    // DOM Write phase
-                    if (currentScrollY > 50) {
-                        if (!isScrolled) {
-                            navbar.classList.add('scrolled');
-                            isScrolled = true;
-                        }
-                    } else {
-                        if (isScrolled) {
-                            navbar.classList.remove('scrolled');
-                            isScrolled = false;
-                        }
-                    }
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        }, { passive: true });
-
-        // Auto dismiss alerts
-        setTimeout(function() {
-            const alerts = document.querySelectorAll('.alert');
-            alerts.forEach(alert => {
-                const bsAlert = new bootstrap.Alert(alert);
-                bsAlert.close();
-            });
-        }, 5000);
-
         // Toggle Wishlist (Global Function) - DIPERBARUI
         function toggleWishlist(produkId, buttonElement) {
             // Cek apakah user guest
@@ -179,74 +136,16 @@
             @endauth
         }
 
-        // Toast Notification
+        // Toast Notification Bridge to Alpine.js
         function showToast(message, type = 'success') {
-            const toastContainer = document.getElementById('toastContainer');
-            if (!toastContainer) {
-                console.error('Toast container not found!');
-                return;
-            }
-
-            // Buat elemen toast
-            const toastElement = document.createElement('div');
-            toastElement.className = `toast align-items-center text-white bg-${type} border-0`;
-            toastElement.setAttribute('role', 'alert');
-            toastElement.innerHTML = `
-                <div class="d-flex">
-                    <div class="toast-body">
-                        ${message}
-                    </div>
-                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-                </div>
-            `;
-
-            // Tambahkan ke container
-            toastContainer.appendChild(toastElement);
-
-            // Inisialisasi dan tampilkan toast
-            const bsToast = new bootstrap.Toast(toastElement, {
-                autohide: true,
-                delay: 3000
-            });
-            bsToast.show();
-
-            // Hapus elemen dari DOM setelah toast ditutup
-            toastElement.addEventListener('hidden.bs.toast', function () {
-                toastElement.remove();
-            });
+            window.dispatchEvent(new CustomEvent('toast', {
+                detail: {
+                    type: type === 'danger' ? 'danger' : type,
+                    message: message
+                }
+            }));
         }
-
-        // 🔴 SKRIP OTOMATIS: NYELIPIN MENU DASHBOARD ADMIN DI DROPDOWN PROFILE 🔴
-        document.addEventListener("DOMContentLoaded", function() {
-            @auth
-                @if(auth()->user()->role == 'admin' || auth()->user()->role == 'superadmin')
-                    // Cari semua elemen link/menu di halaman yang punya teks "Kelola Admin"
-                    const links = document.querySelectorAll('a.dropdown-item');
-                    let targetLink = null;
-                    
-                    links.forEach(link => {
-                        if (link.textContent.includes('Kelola Admin') || link.textContent.includes('Kelola Akun')) {
-                            targetLink = link;
-                        }
-                    });
-                    
-                    // Kalau ketemu menu Kelola Admin, kita selipin menu Dashboard Admin tepat di atasnya
-                    if (targetLink) {
-                        const newMenu = document.createElement('a');
-                        newMenu.className = 'dropdown-item d-flex align-items-center py-2';
-                        newMenu.href = "{{ route('admin.dashboard') }}";
-                        newMenu.style.color = '#4A2E80';
-                        newMenu.style.fontWeight = '600';
-                        newMenu.innerHTML = '<i class="fas fa-fw fa-tachometer-alt me-2 text-secondary"></i> Dashboard Admin';
-                        
-                        // Eksekusi taruh di atasnya
-                        targetLink.parentNode.insertBefore(newMenu, targetLink);
-                    }
-                @endif
-            @endauth
-        });
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     @livewireScripts
     @stack('scripts')

@@ -30,8 +30,7 @@ export default defineConfig(({ command, mode }) => {
                 input: [
                     'resources/css/app.css', 
                     'resources/js/app.js',
-                    'resources/css/partials-header.css',
-                    'resources/css/partials-footer.css',
+
                     'resources/css/home.css',
                     'resources/css/produk-show.css',
                     'resources/css/profile-edit.css',
