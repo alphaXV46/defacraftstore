@@ -17,7 +17,7 @@
                 <div class="mb-6">
                     <label for="password" class="block font-semibold text-white/90 text-sm mb-2">Password</label>
                     <div class="relative flex items-center">
-                        <x-heroicon-o-lock class="w-5 h-5 absolute left-4 text-slate-400 pointer-events-none" />
+                        <x-heroicon-o-lock-closed class="w-5 h-5 absolute left-4 text-slate-400 pointer-events-none" />
                         <input 
                             id="password" 
                             type="password" 
