@@ -18,12 +18,31 @@ class ProdukController extends Controller
         
         // Filter kategori jika ada
         if ($request->has('kategori') && $request->kategori != '') {
-            $query->where('kategori_id', $request->kategori);
+            $kategoriInput = $request->kategori;
+            if (is_numeric($kategoriInput)) {
+                $query->where('kategori_id', $kategoriInput);
+            } else {
+                $kategoriModel = Kategori::where('nama', $kategoriInput)
+                                         ->orWhere('slug', $kategoriInput)
+                                         ->first();
+                if ($kategoriModel) {
+                    $query->where('kategori_id', $kategoriModel->id);
+                } else {
+                    $query->where('kategori_id', 0);
+                }
+            }
         }
         
         // Search jika ada
         if ($request->has('search') && $request->search != '') {
-            $query->where('nama', 'LIKE', '%' . $request->search . '%');
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('nama', 'LIKE', '%' . $search . '%')
+                  ->orWhere('deskripsi', 'LIKE', '%' . $search . '%')
+                  ->orWhereHas('kategori', function($kQuery) use ($search) {
+                      $kQuery->where('nama', 'LIKE', '%' . $search . '%');
+                  });
+            });
         }
         
         $produk = $query->get();

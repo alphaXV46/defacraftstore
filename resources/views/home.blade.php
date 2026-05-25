@@ -46,25 +46,25 @@
         <div class="row">
             <div class="col-6 col-md-3">
                 <div class="stat-item">
-                    <div class="stat-number" data-count="12">0</div>
+                    <div class="stat-number" data-count="{{ $stats['produk'] }}">0</div>
                     <div class="stat-label">Produk</div>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="stat-item">
-                    <div class="stat-number" data-count="8">0</div>
+                    <div class="stat-number" data-count="{{ $stats['pelanggan'] }}">0</div>
                     <div class="stat-label">Pelanggan</div>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="stat-item">
-                    <div class="stat-number" data-count="25">0</div>
+                    <div class="stat-number" data-count="{{ $stats['pesanan'] }}">0</div>
                     <div class="stat-label">Pesanan</div>
                 </div>
             </div>
             <div class="col-6 col-md-3">
                 <div class="stat-item">
-                    <div class="stat-number" data-count="99">0</div>
+                    <div class="stat-number" data-count="{{ $stats['kepuasan'] }}">0</div>
                     <div class="stat-label">Kepuasan</div>
                 </div>
             </div>
@@ -173,8 +173,8 @@
 <!-- Features Grid -->
 <section class="container mb-5 scroll-animate" data-animation="slide-up">
     <div class="features-grid">
-        <x-feature-item icon="fas fa-truck" title="Gratis Ongkir" desc="Gratis ongkir untuk pembelian di atas Rp 200.000" />
-        <x-feature-item icon="💎" title="Kualitas Terbaik" desc="100% original dari seri desainer art toys pilihan" />
+        <x-feature-item icon="fas fa-shipping-fast" title="Pengiriman Cepat" desc="Dikirim via JNE, J&T, SiCepat dan kurir terpercaya lainnya" />
+        <x-feature-item icon="fas fa-gem" title="Kualitas Terbaik" desc="100% original dari seri desainer art toys pilihan" />
         <x-feature-item icon="fas fa-lock" title="Pembayaran Aman" desc="Sistem pembayaran terpercaya dan terenkripsi" />
         <x-feature-item icon="fas fa-star" title="Kepuasan Terjamin" desc="Garansi 100% uang kembali jika tidak puas" />
     </div>

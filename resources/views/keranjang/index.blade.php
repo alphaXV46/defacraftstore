@@ -173,15 +173,8 @@
                             </span>
                         </div>
                         
-                        <!-- Ganti alert info dengan card modern -->
-                        @if($total < 200000 && $total > 0)
-                            <div class="info-message-card mb-4 rounded-3 border-0 small">
-                                <div class="alert-icon d-inline"><i class="fas fa-lightbulb"></i></div>
-                                <p class="d-inline">
-                                    Belanja Rp {{ number_format(200000 - $total, 0, ',', '.') }} lagi untuk gratis ongkir!
-                                </p>
-                            </div>
-                        @endif
+
+
                         
                         <div class="d-grid gap-2">
                             @if($checkedCount > 0)

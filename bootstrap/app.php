@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role'  => \App\Http\Middleware\RoleCheck::class,
         ]);
 
-        // ✅ Daftarkan Middleware Keamanan Global & Optimasi
+        //  Daftarkan Middleware Keamanan Global & Optimasi
         $middleware->append(\App\Http\Middleware\SecurityHeadersMiddleware::class);
         $middleware->append(\App\Http\Middleware\SanitizeInputMiddleware::class);
         $middleware->append(\App\Http\Middleware\GzipResponse::class);

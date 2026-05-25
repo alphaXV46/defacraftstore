@@ -38,16 +38,7 @@
                 </div>
             </div>
 
-            <!-- Products Section -->
-            <div class="footer-column">
-                <h3 class="footer-title">Koleksi</h3>
-                <ul class="footer-links">
-                    <li><a href="{{ route('produk.index') }}">Semua Produk</a></li>
-                    <li><a href="{{ route('produk.index', ['kategori' => 'Blind Box']) }}">Blind Box</a></li>
-                    <li><a href="{{ route('produk.index', ['kategori' => 'Action Figure']) }}">Action Figure</a></li>
-                    <li><a href="{{ route('produk.index', ['kategori' => 'Boneka']) }}">Boneka</a></li>
-                </ul>
-            </div>
+
 
             <!-- Support Section -->
             <div class="footer-column">

@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
+use App\Models\Produk;
 
 class ChatbotController extends Controller
 {
@@ -56,6 +57,20 @@ class ChatbotController extends Controller
         }
 
         try {
+            // Ambil daftar produk aktif secara real-time dari database
+            $daftarProduk = Produk::where('status', 'published')->get(['nama', 'harga', 'harga_diskon', 'stok', 'deskripsi']);
+            
+            $konteksProduk = "";
+            if ($daftarProduk->isEmpty()) {
+                $konteksProduk = "Saat ini tidak ada produk yang terdaftar di katalog toko.";
+            } else {
+                foreach ($daftarProduk as $produk) {
+                    $hargaFinal = number_format($produk->harga_final, 0, ',', '.');
+                    $statusStok = $produk->stok > 0 ? "Tersedia ({$produk->stok} pcs)" : "Stok Habis";
+                    $konteksProduk .= "- {$produk->nama} | Harga: Rp {$hargaFinal} | Stok: {$statusStok} | Deskripsi: {$produk->deskripsi}\n";
+                }
+            }
+
             // 4. Memanggil API Gemini 3.1 Flash Lite menggunakan Laravel HTTP Client
             $response = Http::withHeaders([
                 'Content-Type' => 'application/json'
@@ -73,6 +88,11 @@ class ChatbotController extends Controller
                         ['text' => 'Kamu adalah Customer Service (CS) AI yang ramah, sopan, dan profesional dari DefaCraftStore. ' .
                                  'DefaCraftStore adalah Dunia Blind Box & Figure Impianmu. Kami menyediakan berbagai kejutan seru dari seri Bunny, Nanci, Hirono, dan Action Figure karakter favoritmu untuk melengkapi ruang estetikmu. ' .
                                  'Jawab pertanyaan pelanggan dengan singkat, jelas, sopan, dan menggunakan bahasa Indonesia yang santun. ' .
+                                 'Kamu HANYA boleh menjawab pertanyaan yang berkaitan dengan DefaCraftStore, produk kami, pemesanan, pengiriman, dan layanan pelanggan kami. ' .
+                                 'Berikut adalah daftar produk yang tersedia di toko kami saat ini secara real-time dari database. Gunakan data ini untuk menjawab pertanyaan terkait harga, stok, ketersediaan, atau deskripsi produk dengan akurat:\n' .
+                                 $konteksProduk . "\n" .
+                                 'Jika pelanggan menanyakan produk yang tidak ada di daftar di atas atau stoknya 0, katakan dengan sopan bahwa produk tersebut sedang kosong atau belum tersedia di toko kami. ' .
+                                 'Jika pelanggan bertanya di luar topik atau scope tersebut (seperti siapa presiden pertama Indonesia, matematika, atau pengetahuan umum lainnya), tolaklah dengan sangat sopan dan arahkan mereka untuk fokus mencari informasi tentang produk, pemesanan, atau layanan DefaCraftStore. ' .
                                  'Jika pelanggan bertanya tentang cara pemesanan, pengembalian barang, atau pengiriman, arahkan mereka dengan sopan untuk melihat halaman bantuan yang relevan atau menu navigasi di web kami.']
                     ]
                 ],

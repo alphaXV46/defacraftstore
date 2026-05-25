@@ -76,13 +76,14 @@
             @foreach($transaksi as $order)
             @php
                 $badgeMap = [
-                    'pending'    => ['icon' => '⏳', 'text' => 'Menunggu'],
-                    'paid'       => ['icon' => '<i class="fas fa-credit-card"></i>', 'text' => 'Dibayar'],
-                    'processing' => ['icon' => '<i class="fas fa-box"></i>', 'text' => 'Diproses'],
-                    'shipped'    => ['icon' => '<i class="fas fa-truck"></i>', 'text' => 'Dikirim'],
-                    'completed'  => ['icon' => '<i class="fas fa-check-circle"></i>', 'text' => 'Selesai'],
-                    'cancelled'  => ['icon' => '<i class="fas fa-times-circle"></i>', 'text' => 'Dibatalkan'],
-                    'expired'    => ['icon' => '⏰', 'text' => 'Kedaluwarsa'],
+                    'pending'     => ['icon' => '<i class="fas fa-clock"></i>', 'text' => 'Menunggu'],
+                    'paid'        => ['icon' => '<i class="fas fa-credit-card"></i>', 'text' => 'Dibayar'],
+                    'processing'  => ['icon' => '<i class="fas fa-box"></i>', 'text' => 'Diproses'],
+                    'shipped'     => ['icon' => '<i class="fas fa-truck"></i>', 'text' => 'Dikirim'],
+                    'completed'   => ['icon' => '<i class="fas fa-check-circle"></i>', 'text' => 'Selesai'],
+                    'cancelled'   => ['icon' => '<i class="fas fa-times-circle"></i>', 'text' => 'Dibatalkan'],
+                    'expired'     => ['icon' => '<i class="fas fa-calendar-times"></i>', 'text' => 'Kedaluwarsa'],
+                    'cod_pending' => ['icon' => '<i class="fas fa-money-bill-wave"></i>', 'text' => 'COD - Menunggu'],
                 ];
                 $b = $badgeMap[$order->status] ?? ['icon' => '<i class="fas fa-question-circle"></i>', 'text' => $order->status];
             @endphp
@@ -94,7 +95,7 @@
                             <div class="op-order-date">{{ $order->created_at->format('d M Y, H:i') }} · {{ $order->created_at->diffForHumans() }}</div>
                             @if($order->order_id)<div class="op-order-inv">{{ $order->order_id }}</div>@endif
                         </div>
-                        <span class="op-badge op-badge-{{ $order->status }}">{{ $b['icon'] }} {{ $b['text'] }}</span>
+                        <span class="op-badge op-badge-{{ $order->status }}">{!! $b['icon'] !!} {{ $b['text'] }}</span>
                     </div>
                     <div class="op-card-products">
                         @foreach($order->details as $detail)
@@ -125,6 +126,10 @@
                         <div class="op-actions">
                             @if($order->status === 'pending' && $order->metode_pembayaran !== 'COD' && $order->snap_token)
                                 <button class="op-btn op-btn-primary" onclick="bayarSekarang('{{ $order->snap_token }}')"><i class="fas fa-credit-card"></i> Bayar</button>
+                                <form action="{{ route('transaksi.check.status', $order->id) }}" method="POST" style="display:contents;">
+                                    @csrf
+                                    <button type="submit" class="op-btn op-btn-blue"><i class="fas fa-sync-alt"></i> Cek Status</button>
+                                </form>
                             @endif
                             @if($order->status === 'shipped' && $order->resi)
                                 <a href="https://www.google.com/search?q=cek+resi+{{ $order->resi }}" target="_blank" class="op-btn op-btn-blue"><i class="fas fa-search"></i> Lacak</a>
@@ -135,7 +140,7 @@
                                     <button type="submit" class="op-btn op-btn-green"><i class="fas fa-check-circle"></i> Diterima</button>
                                 </form>
                             @endif
-                            @if($order->status === 'pending')
+                            @if($order->status === 'pending' && !$order->snap_token)
                                 <form action="{{ route('transaksi.cancel', $order->id) }}" method="POST" style="display:contents;" onsubmit="return confirm('Yakin ingin membatalkan?')">
                                     @csrf
                                     <button type="submit" class="op-btn op-btn-red-outline">Batalkan</button>

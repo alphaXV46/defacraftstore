@@ -62,10 +62,10 @@
                         @php
                             $steps = [
                                 ['icon' => '<i class="fas fa-pen"></i>', 'label' => 'Pesanan Dibuat',
-                                 'statuses' => ['pending','paid','processing','shipped','completed']],
+                                 'statuses' => ['pending','paid','processing','shipped','completed','cod_pending']],
                                 ['icon' => '<i class="fas fa-credit-card"></i>', 'label' => 'Pembayaran',
                                  'statuses' => ['paid','processing','shipped','completed'],
-                                 'active'   => ['pending']],
+                                 'active'   => ['pending','cod_pending']],
                                 ['icon' => '<i class="fas fa-box"></i>', 'label' => 'Diproses',
                                  'statuses' => ['processing','shipped','completed'],
                                  'active'   => ['paid']],
@@ -84,7 +84,7 @@
                                 $class = $isCompleted ? 'completed' : ($isActive ? 'active' : '');
                             @endphp
                             <div class="status-step {{ $class }}">
-                                <div class="step-icon">{{ $step['icon'] }}</div>
+                                <div class="step-icon">{!! $step['icon'] !!}</div>
                                 <div class="step-label">{{ $step['label'] }}</div>
                             </div>
                         @endforeach
@@ -300,10 +300,16 @@
                             onclick="bayarSekarang('{{ $transaksi->snap_token }}')">
                         <i class="fas fa-credit-card"></i> Bayar Sekarang
                     </button>
+                    {{-- Cek Status: sinkronisasi manual dari Midtrans API --}}
+                    <form action="{{ route('transaksi.check.status', $transaksi->id) }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-info w-100">
+                            <i class="fas fa-sync-alt"></i> Cek Status Pembayaran
+                        </button>
+                    </form>
                     @endif
-
-                    {{-- Batalkan --}}
-                    @if($transaksi->status === 'pending')
+                    {{-- Batalkan: hanya jika pending DAN belum pernah ke payment gateway --}}
+                    @if($transaksi->status === 'pending' && !$transaksi->snap_token)
                     <form action="{{ route('transaksi.cancel', $transaksi->id) }}"
                           method="POST"
                           onsubmit="return confirm('Yakin ingin membatalkan pesanan ini?')">

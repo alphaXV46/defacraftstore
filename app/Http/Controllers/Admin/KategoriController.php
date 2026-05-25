@@ -19,9 +19,17 @@ class KategoriController extends Controller
     {
         $request->validate(['nama' => 'required|unique:kategori,nama']);
         
-        Kategori::create([
+        $kategori = Kategori::create([
             'nama' => $request->nama,
             'slug' => Str::slug($request->nama)
+        ]);
+
+        \DB::table('logs')->insert([
+            'user_id'     => \Auth::id(),
+            'activity'    => 'Tambah Kategori',
+            'description' => \Auth::user()->name . ' menambahkan kategori baru: ' . $kategori->nama,
+            'created_at'  => now(),
+            'updated_at'  => now(),
         ]);
 
         return back()->with('success', 'Kategori baru berhasil ditambah!');
@@ -38,7 +46,17 @@ class KategoriController extends Controller
         return back()->with('error', 'Kategori tidak bisa dihapus karena masih digunakan oleh ' . $produkTerkait . ' produk.');
     }
 
+    $namaKategori = $kategori->nama;
     $kategori->delete();
+
+    \DB::table('logs')->insert([
+        'user_id'     => \Auth::id(),
+        'activity'    => 'Hapus Kategori',
+        'description' => \Auth::user()->name . ' menghapus kategori: ' . $namaKategori,
+        'created_at'  => now(),
+        'updated_at'  => now(),
+    ]);
+
     return back()->with('success', 'Kategori berhasil dihapus!');
 }
 }

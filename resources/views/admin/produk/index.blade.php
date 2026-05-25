@@ -89,7 +89,7 @@
                                     
                                     <!-- Kategori -->
                                     <td>
-                                        <span class="badge badge-custom">{{ $item->kategori->nama ?? 'Tanpa Kategori' }}</span>
+                                        <span class="badge badge-custom">{{ $item->kategori->nama ?? $item->kategori ?? 'Tanpa Kategori' }}</span>
                                     </td>
                                     
                                     <!-- Harga -->

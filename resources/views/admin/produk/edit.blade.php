@@ -33,19 +33,15 @@
                             <label class="form-label fw-bold">
                                 Kategori <span class="text-danger">*</span>
                             </label>
-                            <select name="kategori" class="form-select @error('kategori') is-invalid @enderror" required>
+                            <select name="kategori_id" class="form-select @error('kategori_id') is-invalid @enderror" required>
                                 <option value="">-- Pilih Kategori --</option>
-                                <option value="Boneka" {{ old('kategori', $produk->kategori) == 'Boneka' ? 'selected' : '' }}>
-                                    Boneka
-                                </option>
-                                <option value="Aksesoris" {{ old('kategori', $produk->kategori) == 'Aksesoris' ? 'selected' : '' }}>
-                                    Aksesoris
-                                </option>
-                                <option value="Dekorasi" {{ old('kategori', $produk->kategori) == 'Dekorasi' ? 'selected' : '' }}>
-                                    Dekorasi
-                                </option>
+                                @foreach($kategori as $kat)
+                                    <option value="{{ $kat->id }}" {{ old('kategori_id', $produk->kategori_id) == $kat->id ? 'selected' : '' }}>
+                                        {{ $kat->nama }}
+                                    </option>
+                                @endforeach
                             </select>
-                            @error('kategori')
+                            @error('kategori_id')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>

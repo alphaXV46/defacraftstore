@@ -77,6 +77,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/transaksi/{id}/cancel', [TransaksiController::class, 'cancel'])->name('transaksi.cancel');
     Route::post('/transaksi/{id}/received', [TransaksiController::class, 'received'])->name('transaksi.received');
     Route::post('/transaksi/{id}/upload-bukti', [TransaksiController::class, 'uploadBukti'])->name('transaksi.upload.bukti');
+    Route::post('/transaksi/{id}/check-status', [TransaksiController::class, 'checkStatus'])->name('transaksi.check.status');
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

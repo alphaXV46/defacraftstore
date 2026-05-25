@@ -118,8 +118,16 @@ class AdminProdukController extends Controller
             $data['gambar'] = $filename;
         }
         
-        Produk::create($data);
+        $produk = Produk::create($data);
         
+        \DB::table('logs')->insert([
+            'user_id'     => \Auth::id(),
+            'activity'    => 'Tambah Produk',
+            'description' => \Auth::user()->name . ' menambahkan produk baru: ' . $produk->nama . ' (Stok: ' . $produk->stok . ', Harga: Rp ' . number_format($produk->harga, 0, ',', '.') . ')',
+            'created_at'  => now(),
+            'updated_at'  => now(),
+        ]);
+
         return redirect()->route('admin.produk.index')
                        ->with('success', 'Produk berhasil ditambahkan!');
     }
@@ -217,6 +225,14 @@ class AdminProdukController extends Controller
         
         $produk->update($data);
         
+        \DB::table('logs')->insert([
+            'user_id'     => \Auth::id(),
+            'activity'    => 'Edit Produk',
+            'description' => \Auth::user()->name . ' mengubah informasi produk: ' . $produk->nama,
+            'created_at'  => now(),
+            'updated_at'  => now(),
+        ]);
+
         return redirect()->route('admin.produk.index')
                        ->with('success', 'Produk berhasil diupdate!');
     }
@@ -241,8 +257,17 @@ class AdminProdukController extends Controller
             unlink($fallbackPath);
         }
         
+        $namaProduk = $produk->nama;
         $produk->delete();
         
+        \DB::table('logs')->insert([
+            'user_id'     => \Auth::id(),
+            'activity'    => 'Hapus Produk',
+            'description' => \Auth::user()->name . ' menghapus produk: ' . $namaProduk,
+            'created_at'  => now(),
+            'updated_at'  => now(),
+        ]);
+
         return redirect()->route('admin.produk.index')
                        ->with('success', 'Produk berhasil dihapus!');
     }
@@ -253,6 +278,14 @@ class AdminProdukController extends Controller
         $produk = Produk::findOrFail($id);
         $produk->status = ($produk->status == 'published') ? 'draft' : 'published';
         $produk->save();
+
+        \DB::table('logs')->insert([
+            'user_id'     => \Auth::id(),
+            'activity'    => 'Ubah Status Produk',
+            'description' => \Auth::user()->name . ' mengubah status produk "' . $produk->nama . '" menjadi ' . strtoupper($produk->status),
+            'created_at'  => now(),
+            'updated_at'  => now(),
+        ]);
 
         return back()->with('success', 'Status produk berhasil diubah!');
     }

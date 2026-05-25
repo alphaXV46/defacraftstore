@@ -21,8 +21,25 @@
                     <select name="kategori" class="form-select">
                         <option value="">Semua Kategori</option>
                         @foreach($kategori as $kat)
-                            <option value="{{ $kat->id }}" {{ request('kategori') == $kat->id ? 'selected' : '' }}>
-                                {{ $kat->nama }}
+                            @php
+                                $selected = false;
+                                $reqKategori = request('kategori');
+                                if ($reqKategori != '') {
+                                    if (is_numeric($reqKategori)) {
+                                        $selected = ($reqKategori == $kat->id);
+                                    } else {
+                                        $selected = ($reqKategori == $kat->nama || $reqKategori == $kat->slug);
+                                    }
+                                }
+                                $optionEmotes = [
+                                    'Blind Box' => '<i class="fas fa-gift" style="color: #FFD700;"></i>',
+                                    'Action Figure' => '<i class="fas fa-bolt" style="color: #FFD700;"></i>',
+                                    'Boneka' => '<i class="fas fa-paw" style="color: #FFD700;"></i>',
+                                ];
+                                $optionEmote = $optionEmotes[$kat->nama] ?? '<i class="fas fa-folder" style="color: #FFD700;"></i>';
+                            @endphp
+                            <option value="{{ $kat->id }}" {{ $selected ? 'selected' : '' }}>
+                                {!! $optionEmote !!} {{ $kat->nama }}
                             </option>
                         @endforeach
                     </select>
@@ -92,7 +109,16 @@
                         <div class="card-body d-flex flex-column">
                             <!-- Kategori sebagai badge -->
                             <span class="badge badge-custom mb-2 align-self-start" style="z-index: 1;">
-                                {{ $item->kategori->nama ?? 'Tanpa Kategori' }}
+                                @php
+                                    $catName = $item->kategori->nama ?? $item->kategori ?? 'Tanpa Kategori';
+                                    $emotes = [
+                                        'Blind Box' => '<i class="fas fa-gift" style="color: #FFD700;"></i>',
+                                        'Action Figure' => '<i class="fas fa-bolt" style="color: #FFD700;"></i>',
+                                        'Boneka' => '<i class="fas fa-paw" style="color: #FFD700;"></i>',
+                                    ];
+                                    $emote = $emotes[$catName] ?? '<i class="fas fa-folder" style="color: #FFD700;"></i>';
+                                @endphp
+                                {!! $emote !!} {{ $catName }}
                             </span>
                             
                             <h2 class="card-title h5">{{ $item->nama }}</h2>

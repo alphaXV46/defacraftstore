@@ -69,7 +69,18 @@
     
     <!-- Info -->
     <div class="product-info">
-        <div class="product-category">{{ $item->kategori->nama ?? $item->kategori ?? 'Tanpa Kategori' }}</div>
+        <div class="product-category">
+            @php
+                $catName = $item->kategori->nama ?? $item->kategori ?? 'Tanpa Kategori';
+                $emotes = [
+                    'Blind Box' => '<i class="fas fa-gift" style="color: #FFD700;"></i>',
+                    'Action Figure' => '<i class="fas fa-bolt" style="color: #FFD700;"></i>',
+                    'Boneka' => '<i class="fas fa-paw" style="color: #FFD700;"></i>',
+                ];
+                $emote = $emotes[$catName] ?? '<i class="fas fa-folder" style="color: #FFD700;"></i>';
+            @endphp
+            {!! $emote !!} {{ $catName }}
+        </div>
         <h3 class="product-name">{{ $item->nama }}</h3>
         
         <!-- Rating -->

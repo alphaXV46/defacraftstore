@@ -39,7 +39,7 @@ class TransaksiController extends Controller
         }
 
         $subtotal = $keranjang->sum(fn($i) => $i->produk->harga * $i->jumlah);
-        $ongkir   = $subtotal < 200000 ? 15000 : 0;
+        $ongkir   = 0;
         $total    = $subtotal + $ongkir;
 
         return view('transaksi.checkout', compact('keranjang', 'subtotal', 'ongkir', 'total'));
@@ -170,6 +170,17 @@ public function store(Request $request)
         ]);
         \Log::info('9. Status diupdate');
 
+        // Catat ke log aktivitas
+        DB::table('logs')->insert([
+            'user_id'     => Auth::id(),
+            'activity'    => 'Checkout COD',
+            'description' => Auth::user()->name . ' melakukan checkout COD senilai Rp '
+                           . number_format($transaksi->total_harga, 0, ',', '.')
+                           . ' (Order: ' . $transaksi->order_id . ')',
+            'created_at'  => now(),
+            'updated_at'  => now(),
+        ]);
+
         $redirectUrl = route('transaksi.success', $transaksi->id);
 
         if ($request->ajax()) {
@@ -199,6 +210,18 @@ public function store(Request $request)
         \Log::info('Snap token OK', ['order_id' => $transaksi->order_id]);
 
         $transaksi->update(['snap_token' => $snapToken]);
+
+        // Catat ke log aktivitas
+        DB::table('logs')->insert([
+            'user_id'     => Auth::id(),
+            'activity'    => 'Checkout ' . $transaksi->metode_pembayaran,
+            'description' => Auth::user()->name . ' melakukan checkout senilai Rp '
+                           . number_format($transaksi->total_harga, 0, ',', '.')
+                           . ' via ' . $transaksi->metode_pembayaran
+                           . ' (Order: ' . $transaksi->order_id . ')',
+            'created_at'  => now(),
+            'updated_at'  => now(),
+        ]);
 
         // ---- PERUBAHAN UTAMA: return JSON, bukan view() ----
         if ($request->ajax()) {
@@ -293,6 +316,8 @@ public function store(Request $request)
     // ---------------------------------------------------------------
     // User batalkan transaksi (hanya kalau masih pending)
     // ---------------------------------------------------------------
+    // User batalkan transaksi (hanya kalau masih pending & belum ke payment)
+    // ---------------------------------------------------------------
     public function cancel($id)
     {
         $transaksi = Transaksi::where('user_id', Auth::id())->findOrFail($id);
@@ -303,6 +328,85 @@ public function store(Request $request)
 
         $transaksi->update(['status' => Transaksi::STATUS_CANCELLED]);
 
+        // Catat ke log aktivitas
+        DB::table('logs')->insert([
+            'user_id'     => Auth::id(),
+            'activity'    => 'Batalkan Pesanan',
+            'description' => Auth::user()->name . ' membatalkan pesanan (Order: ' . $transaksi->order_id . ')',
+            'created_at'  => now(),
+            'updated_at'  => now(),
+        ]);
+
         return back()->with('success', 'Transaksi berhasil dibatalkan.');
+    }
+
+    // ---------------------------------------------------------------
+    // Sinkronisasi status pembayaran langsung dari Midtrans API
+    // (solusi untuk webhook tidak diterima di environment lokal)
+    // ---------------------------------------------------------------
+    public function checkStatus(Request $request, $id)
+    {
+        $transaksi = Transaksi::where('user_id', Auth::id())->findOrFail($id);
+
+        if (!$transaksi->order_id) {
+            if ($request->wantsJson()) return response()->json(['error' => 'Order ID tidak ditemukan.'], 400);
+            return back()->with('error', 'Order ID tidak ditemukan.');
+        }
+
+        try {
+            $status = \Midtrans\Transaction::status($transaksi->order_id);
+
+            $transactionStatus = $status->transaction_status ?? null;
+            $fraudStatus       = $status->fraud_status ?? null;
+            $paymentType       = $status->payment_type ?? null;
+
+            if ($transactionStatus === 'capture' && $fraudStatus === 'accept') {
+                $newStatus = Transaksi::STATUS_PAID;
+            } elseif ($transactionStatus === 'settlement') {
+                $newStatus = Transaksi::STATUS_PAID;
+            } elseif (in_array($transactionStatus, ['cancel', 'deny', 'failure'])) {
+                $newStatus = Transaksi::STATUS_CANCELLED;
+            } elseif ($transactionStatus === 'expire') {
+                $newStatus = Transaksi::STATUS_EXPIRED;
+            } else {
+                if ($request->wantsJson()) return response()->json(['status' => $transactionStatus]);
+                return back()->with('info', 'Status masih: ' . $transactionStatus . '. Silakan tunggu.');
+            }
+
+            if ($transaksi->status !== $newStatus) {
+                if ($newStatus === Transaksi::STATUS_PAID && !$transaksi->stock_reduced) {
+                    $this->stock->decreaseStock($transaksi);
+                    $transaksi->update([
+                        'status'        => $newStatus,
+                        'payment_type'  => $paymentType,
+                        'paid_at'       => now(),
+                        'stock_reduced' => true,
+                    ]);
+                } elseif (in_array($newStatus, [Transaksi::STATUS_CANCELLED, Transaksi::STATUS_EXPIRED])) {
+                    $this->stock->restoreStock($transaksi);
+                    $transaksi->update(['status' => $newStatus]);
+                } else {
+                    $transaksi->update(['status' => $newStatus, 'payment_type' => $paymentType]);
+                }
+
+                // Catat ke log aktivitas
+                DB::table('logs')->insert([
+                    'user_id'     => $transaksi->user_id,
+                    'activity'    => 'Pembayaran Berhasil',
+                    'description' => ($transaksi->user->name ?? 'Pelanggan') . ' berhasil membayar pesanan Rp '
+                                   . number_format($transaksi->total_harga, 0, ',', '.')
+                                   . ' via ' . ($paymentType ?? $transaksi->metode_pembayaran)
+                                   . ' (Order: ' . $transaksi->order_id . ')',
+                    'created_at'  => now(),
+                    'updated_at'  => now(),
+                ]);
+            }
+
+            if ($request->wantsJson()) return response()->json(['status' => $newStatus]);
+            return back()->with('success', 'Status berhasil diperbarui: ' . $newStatus);
+
+        } catch (\Exception $e) {
+            return back()->with('error', 'Gagal mengecek status: ' . $e->getMessage());
+        }
     }
 }

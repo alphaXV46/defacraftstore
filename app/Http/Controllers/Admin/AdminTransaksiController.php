@@ -76,6 +76,16 @@ class AdminTransaksiController extends Controller
             'stock_reduced' => $transaksi->stock_reduced,
         ]);
 
+        \DB::table('logs')->insert([
+            'user_id'     => \Auth::id(),
+            'activity'    => 'Update Transaksi',
+            'description' => \Auth::user()->name . ' memperbarui status pesanan #' . $transaksi->id
+                           . ' dari "' . $oldStatus . '" menjadi "' . $newStatus . '"'
+                           . ($request->resi ? ' dengan Resi: ' . $request->resi : ''),
+            'created_at'  => now(),
+            'updated_at'  => now(),
+        ]);
+
         return redirect()->back()->with('success', 'Status transaksi berhasil diupdate!');
     }
 }
