@@ -30,11 +30,6 @@ export default defineConfig(({ command, mode }) => {
                 input: [
                     'resources/css/app.css', 
                     'resources/js/app.js',
-
-                    'resources/css/profile-edit.css',
-
-                    'resources/css/admin-dashboard.css',
-                    'resources/css/admin-transaksi-show.css'
                 ],
                 refresh: true,
             }),

@@ -70,19 +70,19 @@ class Transaksi extends Model
     public function getStatusBadge()
     {
         $badges = [
-            'pending'     => '<span class="badge bg-warning">Menunggu Pembayaran</span>',
-            'paid'        => '<span class="badge bg-info">Dibayar</span>',
-            'processing'  => '<span class="badge bg-primary">Diproses</span>',
-            'shipped'     => '<span class="badge bg-success">Dikirim</span>',
-            'completed'   => '<span class="badge bg-success">Selesai</span>',
-            'cancelled'   => '<span class="badge bg-danger">Dibatalkan</span>',
+            'pending'     => '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Menunggu Pembayaran</span>',
+            'paid'        => '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">Dibayar</span>',
+            'processing'  => '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">Diproses</span>',
+            'shipped'     => '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Dikirim</span>',
+            'completed'   => '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-250">Selesai</span>',
+            'cancelled'   => '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Dibatalkan</span>',
             // ✅ Tambahan status baru
-            'expired'     => '<span class="badge bg-secondary">Kedaluwarsa</span>',
-            'cod_pending' => '<span class="badge bg-warning">COD - Menunggu</span>',
-            'refunded'    => '<span class="badge bg-dark">Refund</span>',
+            'expired'     => '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-50 text-slate-600 border border-slate-200">Kedaluwarsa</span>',
+            'cod_pending' => '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">COD - Menunggu</span>',
+            'refunded'    => '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300">Refund</span>',
         ];
 
-        return $badges[$this->status] ?? '<span class="badge bg-secondary">Unknown</span>';
+        return $badges[$this->status] ?? '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-50 text-slate-650 border border-slate-200">Unknown</span>';
     }
 
     // ✅ Helper baru
