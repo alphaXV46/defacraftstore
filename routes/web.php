@@ -54,16 +54,16 @@ Route::prefix('ongkir')->middleware('throttle:ongkir')->group(function () {
 // ROUTE YANG BUTUH LOGIN
 // =====================
 Route::middleware('auth')->group(function () {
-    // Keranjang
-    Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
+    // Keranjang (Livewire 4)
+    Route::get('/keranjang', \App\Livewire\CartPage::class)->name('keranjang.index');
     Route::post('/keranjang', [KeranjangController::class, 'store'])->name('keranjang.store');
     Route::post('/beli-langsung', [KeranjangController::class, 'beliLangsung'])->name('beli-langsung');
     Route::patch('/keranjang/{id}', [KeranjangController::class, 'update'])->name('keranjang.update');
     Route::delete('/keranjang/{id}', [KeranjangController::class, 'destroy'])->name('keranjang.destroy');
     Route::post('/keranjang/{id}/toggle-check', [KeranjangController::class, 'toggleCheck'])->name('keranjang.toggle.check');
 
-    // Wishlist
-    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
+    // Wishlist (Livewire 4)
+    Route::get('/wishlist', \App\Livewire\WishlistPage::class)->name('wishlist.index');
     Route::post('/wishlist/toggle', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
     Route::delete('/wishlist/{id}', [WishlistController::class, 'destroy'])->name('wishlist.destroy');
     Route::post('/wishlist/{id}/move-to-cart', [WishlistController::class, 'moveToCart'])->name('wishlist.move.cart');

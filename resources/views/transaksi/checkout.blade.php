@@ -5,21 +5,158 @@
 @push('styles')
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
-    @vite(['resources/css/transaksi-checkout.css'])
-    <style>
-        .custom-div-icon { font-size: 30px; display: flex; align-items: center; justify-content: center; background: none; border: none; }
-    </style>
+<style>
+    .custom-div-icon { font-size: 30px; display: flex; align-items: center; justify-content: center; background: none; border: none; }
+    #map {
+        height: 400px;
+        width: 100%;
+        border-radius: 12px;
+        z-index: 1;
+    }
+    .destination-item {
+        padding: 10px 12px;
+        cursor: pointer;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: .875rem;
+        transition: background .15s;
+    }
+    .destination-item:hover {
+        background: #fefbeb;
+    }
+    .destination-item:last-child {
+        border-bottom: none;
+    }
+    .payment-card {
+        transition: all .2s ease;
+        border: 2px solid #e2e8f0;
+        cursor: pointer;
+    }
+    .payment-card:hover {
+        border-color: #eab308;
+        background-color: #fffbeb;
+    }
+    .btn-check {
+        position: absolute;
+        clip: rect(0,0,0,0);
+        pointer-events: none;
+    }
+    .btn-check:checked + .payment-card {
+        background: linear-gradient(135deg, #eab308, #ca8a04);
+        color: #fff;
+        border-color: #eab308;
+    }
+    .btn-check:checked + .payment-card small {
+        color: rgba(255, 255, 255, .85);
+    }
+    .kurir-card {
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 16px;
+        cursor: pointer;
+        transition: all .2s ease;
+        background: #fff;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .kurir-card:hover {
+        border-color: #eab308;
+        background: #fffbeb;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(234, 179, 8, .15);
+    }
+    .kurir-card.selected {
+        border-color: #eab308;
+        background: linear-gradient(135deg, #eab308, #ca8a04);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(234, 179, 8, .3);
+    }
+    .kurir-card.selected .kurir-card__price {
+        color: #fff;
+    }
+    .kurir-card.selected .kurir-card__etd {
+        color: rgba(255, 255, 255, .85);
+    }
+    .kurir-card.selected .kurir-card__badge {
+        background: rgba(255, 255, 255, .25);
+        color: #fff;
+    }
+    .kurir-card__header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .kurir-card__badge {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 20px;
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .5px;
+        background: #fef3c7;
+        color: #92400e;
+    }
+    .kurir-card__service {
+        font-weight: 600;
+        font-size: .85rem;
+        color: #374151;
+    }
+    .kurir-card.selected .kurir-card__service {
+        color: #fff;
+    }
+    .kurir-card__price {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: #eab308;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .kurir-card__etd {
+        font-size: .75rem;
+        color: #6b7280;
+    }
+    #kurirExpandBtn {
+        border-radius: 20px;
+        padding: 6px 20px;
+        font-size: .8rem;
+        font-weight: 600;
+        transition: all .2s ease;
+    }
+    #kurirExpandBtn:hover {
+        background: #f3f4f6;
+    }
+    #kurirMore {
+        animation: kurirSlideIn .3s ease;
+    }
+    @keyframes kurirSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
 @endpush
 
 @section('content')
-<div class="checkout-wrapper">
-    <div class="container">
-        <h1 class="fw-bold mb-4"><i class="fas fa-box"></i> Checkout</h1>
+<div class="min-h-[60vh] py-8 md:py-16 bg-slate-50/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-800 flex items-center gap-3 mb-8 font-display relative pb-3 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-16 after:h-1 after:bg-gradient-to-r after:from-amber-200 after:via-amber-500 after:to-yellow-400 after:rounded-full">
+            <x-heroicon-o-cube class="w-8 h-8 text-amber-500 animate-pulse" />
+            Checkout
+        </h1>
 
-        <div class="row g-4 align-items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
             {{-- KOLOM KIRI --}}
-            <div class="col-lg-8">
+            <div class="lg:col-span-8 space-y-6">
                 <form action="{{ route('transaksi.store') }}" method="POST" id="checkoutForm">
                     @csrf
 
@@ -34,170 +171,192 @@
                     <input type="hidden" name="longitude" id="input_longitude">
 
                     {{-- DATA PEMBELI --}}
-                    <div class="card mb-4 border-0 shadow-sm">
-                        <div class="card-body p-4">
-                            <h5 class="fw-bold mb-4"><i class="fas fa-user"></i> Data Pembeli</h5>
+                    <div class="bg-white border border-slate-100 rounded-2xl shadow-sm p-6 md:p-8 space-y-5 mb-6">
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2 pb-3 border-b border-slate-100 font-display">
+                            <x-heroicon-o-user class="w-5 h-5 text-amber-500" /> 
+                            Data Pembeli
+                        </h2>
 
-                            <div class="mb-3">
-                                <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
-                                <input type="text" name="nama_pembeli"
-                                       class="form-control @error('nama_pembeli') is-invalid @enderror"
-                                       value="{{ old('nama_pembeli', auth()->user()->name) }}" required>
-                                @error('nama_pembeli')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap <span class="text-rose-500">*</span></label>
+                            <input type="text" name="nama_pembeli"
+                                   class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none transition-all placeholder:text-slate-400 text-slate-700 bg-slate-50/30 @error('nama_pembeli') border-rose-500 focus:border-rose-500 focus:ring-rose-500 @enderror"
+                                   value="{{ old('nama_pembeli', auth()->user()->name) }}" required>
+                            @error('nama_pembeli')
+                                <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
 
-                            <div class="mb-3">
-                                <label class="form-label">Nomor WhatsApp <span class="text-danger">*</span></label>
-                                <input type="text" name="nomor_wa"
-                                       class="form-control @error('nomor_wa') is-invalid @enderror"
-                                       value="{{ old('nomor_wa') }}"
-                                       placeholder="08xxxxxxxxxx" required>
-                                @error('nomor_wa')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nomor WhatsApp <span class="text-rose-500">*</span></label>
+                            <input type="text" name="nomor_wa"
+                                   class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none transition-all placeholder:text-slate-400 text-slate-700 bg-slate-50/30 @error('nomor_wa') border-rose-500 focus:border-rose-500 focus:ring-rose-500 @enderror"
+                                   value="{{ old('nomor_wa') }}"
+                                   placeholder="08xxxxxxxxxx" required>
+                            @error('nomor_wa')
+                                <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
 
-                            <div class="mb-0">
-                                <label class="form-label">Catatan (opsional)</label>
-                                <textarea name="catatan" rows="2" class="form-control"
-                                          placeholder="Contoh: Tolong dibungkus rapi">{{ old('catatan') }}</textarea>
-                            </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Catatan (opsional)</label>
+                            <textarea name="catatan" rows="2" 
+                                      class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none transition-all placeholder:text-slate-400 text-slate-700 bg-slate-50/30"
+                                      placeholder="Contoh: Tolong dibungkus rapi">{{ old('catatan') }}</textarea>
                         </div>
                     </div>
 
                     {{-- ALAMAT PENGIRIMAN --}}
-                    <div class="card mb-4 border-0 shadow-sm">
-                        <div class="card-body p-4">
-                            <h5 class="fw-bold mb-4"><i class="fas fa-map-marker-alt"></i> Alamat Pengiriman</h5>
+                    <div class="bg-white border border-slate-100 rounded-2xl shadow-sm p-6 md:p-8 space-y-5 mb-6">
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2 pb-3 border-b border-slate-100 font-display">
+                            <x-heroicon-o-map-pin class="w-5 h-5 text-amber-500" />
+                            Alamat Pengiriman
+                        </h2>
 
-                            {{-- Tombol peta --}}
-                            <button type="button" class="btn btn-outline-primary mb-3 w-100"
-                                    data-bs-toggle="modal" data-bs-target="#mapModal">
-                                <i class="fas fa-map-marked-alt"></i> Pilih Lokasi dari Peta
-                            </button>
+                        {{-- Tombol peta --}}
+                        <button type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-amber-500 text-amber-500 hover:bg-gradient-to-r hover:from-amber-500 hover:to-yellow-500 hover:text-white hover:border-transparent font-semibold shadow-soft-sm transition-all duration-300"
+                                data-bs-toggle="modal" data-bs-target="#mapModal">
+                            <x-heroicon-o-map class="w-5 h-5" /> Pilih Lokasi dari Peta
+                        </button>
 
-                            {{-- Search kecamatan --}}
-                            <div class="mb-3">
-                                <label class="form-label">Cari Kecamatan / Kelurahan <span class="text-danger">*</span></label>
-                                <div class="position-relative">
-                                    <input type="text" id="destinationSearch"
-                                           class="form-control"
-                                           placeholder="Ketik nama kecamatan... (min 3 huruf)"
-                                           autocomplete="off">
-                                    <div id="destinationDropdown"
-                                         class="position-absolute bg-white border rounded shadow"
-                                         style="z-index:99999; width:100%; max-height:220px; overflow-y:auto; display:none; top:100%; left:0;">
-                                    </div>
-                                </div>
-                                <div id="destinationSelected" class="alert alert-success mt-2 py-2 px-3 small mb-0" style="display:none;">
-                                    <i class="fas fa-check-circle"></i> <strong>Terpilih:</strong> <span id="destinationSelectedText"></span>
+                        {{-- Search kecamatan --}}
+                        <div class="relative">
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Cari Kecamatan / Kelurahan <span class="text-rose-500">*</span></label>
+                            <div class="relative">
+                                <input type="text" id="destinationSearch"
+                                       class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none transition-all placeholder:text-slate-400 text-slate-700 bg-slate-50/30"
+                                       placeholder="Ketik nama kecamatan... (min 3 huruf)"
+                                       autocomplete="off">
+                                <div id="destinationDropdown"
+                                     class="absolute left-0 right-0 bg-white border border-slate-200 rounded-xl shadow-lg mt-1 max-h-60 overflow-y-auto hidden"
+                                     style="z-index:99999;">
                                 </div>
                             </div>
-
-                            {{-- Alamat lengkap --}}
-                            <div class="mb-0">
-                                <label class="form-label">Alamat Lengkap <span class="text-danger">*</span></label>
-                                <textarea name="alamat" id="input_alamat" rows="3"
-                                          class="form-control @error('alamat') is-invalid @enderror"
-                                          placeholder="Nama jalan, nomor rumah, RT/RW"
-                                          required>{{ old('alamat') }}</textarea>
-                                @error('alamat')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                            <div id="destinationSelected" class="mt-3 p-3 bg-emerald-50 border border-emerald-100 text-emerald-800 rounded-xl text-sm hidden">
+                                <span class="flex items-center gap-2">
+                                    <x-heroicon-o-check-circle class="w-5 h-5 text-emerald-600 flex-shrink-0" />
+                                    <span><strong>Terpilih:</strong> <span id="destinationSelectedText"></span></span>
+                                </span>
                             </div>
+                        </div>
 
-                            {{-- Preview dari peta --}}
-                            <div id="mapAddressPreview" class="alert alert-info mt-3 mb-0 py-2 small" style="display:none;">
-                                <i class="fas fa-map-marked-alt"></i> <span id="mapAddressText"></span>
-                            </div>
+                        {{-- Alamat lengkap --}}
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Alamat Lengkap <span class="text-rose-500">*</span></label>
+                            <textarea name="alamat" id="input_alamat" rows="3"
+                                      class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none transition-all placeholder:text-slate-400 text-slate-700 bg-slate-50/30 @error('alamat') border-rose-500 focus:border-rose-500 focus:ring-rose-500 @enderror"
+                                      placeholder="Nama jalan, nomor rumah, RT/RW"
+                                      required>{{ old('alamat') }}</textarea>
+                            @error('alamat')
+                                <p class="text-rose-500 text-xs mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        {{-- Preview dari peta --}}
+                        <div id="mapAddressPreview" class="p-3 bg-blue-50 border border-blue-100 text-blue-800 rounded-xl text-sm hidden">
+                            <span class="flex items-start gap-2">
+                                <x-heroicon-o-map-pin class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                                <span id="mapAddressText"></span>
+                            </span>
                         </div>
                     </div>
 
                     {{-- PILIH KURIR (Progressive Disclosure) --}}
-                    <div class="card mb-4 border-0 shadow-sm" id="kurirSection" style="display:none;">
-                        <div class="card-body p-4">
-                            <h5 class="fw-bold mb-4"><i class="fas fa-truck"></i> Pilih Kurir & Ongkos Kirim</h5>
+                    <div class="bg-white border border-slate-100 rounded-2xl shadow-sm p-6 md:p-8 space-y-5 hidden mb-6" id="kurirSection">
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2 pb-3 border-b border-slate-100 font-display">
+                            <x-heroicon-o-truck class="w-5 h-5 text-amber-500" />
+                            Pilih Kurir & Ongkos Kirim
+                        </h2>
 
-                            <div id="ongkirLoading" style="display:none;" class="text-center py-3">
-                                <div class="spinner-border text-primary" role="status"></div>
-                                <p class="mt-2 text-muted small">Menghitung ongkir dari 3 kurir...</p>
+                        <div id="ongkirLoading" class="hidden text-center py-6">
+                            <div class="animate-spin inline-block w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full" role="status">
+                                <span class="sr-only">Loading...</span>
                             </div>
-
-                            {{-- Opsi termurah per kurir (selalu terlihat) --}}
-                            <div id="kurirCheapest" class="row g-3"></div>
-
-                            {{-- Tombol expand --}}
-                            <div id="kurirExpandWrapper" class="text-center mt-3" style="display:none;">
-                                <button type="button" class="btn btn-outline-secondary btn-sm" id="kurirExpandBtn" onclick="toggleMoreCouriers()">
-                                    <span id="expandIcon">▼</span> Lihat lebih banyak opsi
-                                </button>
-                            </div>
-
-                            {{-- Opsi tambahan (hidden by default) --}}
-                            <div id="kurirMore" class="row g-3 mt-2" style="display:none;"></div>
-
-                            
+                            <p class="mt-2 text-slate-500 text-sm">Menghitung ongkir dari 3 kurir...</p>
                         </div>
+
+                        {{-- Opsi termurah per kurir (selalu terlihat) --}}
+                        <div id="kurirCheapest" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                        {{-- Tombol expand --}}
+                        <div id="kurirExpandWrapper" class="text-center mt-4 hidden">
+                            <button type="button" class="inline-flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-full text-sm font-semibold text-slate-600 hover:bg-slate-50 transition" id="kurirExpandBtn" onclick="toggleMoreCouriers()">
+                                <span id="expandIcon">▼</span> Lihat lebih banyak opsi
+                            </button>
+                        </div>
+
+                        {{-- Opsi tambahan (hidden by default) --}}
+                        <div id="kurirMore" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4 hidden"></div>
                     </div>
 
                     {{-- METODE PEMBAYARAN --}}
-                    <div class="card mb-4 border-0 shadow-sm">
-                        <div class="card-body p-4">
-                            <h5 class="fw-bold mb-4"><i class="fas fa-credit-card"></i> Metode Pembayaran</h5>
+                    <div class="bg-white border border-slate-100 rounded-2xl shadow-sm p-6 md:p-8 space-y-5 mb-6">
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2 pb-3 border-b border-slate-100 font-display">
+                            <x-heroicon-o-credit-card class="w-5 h-5 text-amber-500" />
+                            Metode Pembayaran
+                        </h2>
 
-                            @error('metode_pembayaran')
-                                <div class="alert alert-danger py-2 mb-3">{{ $message }}</div>
-                            @enderror
-
-                            <div class="row g-3">
-                                <div class="col-sm-6">
-                                    <input type="radio" class="btn-check" name="metode_pembayaran"
-                                           id="pay_qris" value="QRIS"
-                                           {{ old('metode_pembayaran', 'QRIS') == 'QRIS' ? 'checked' : '' }}>
-                                    <label class="payment-card d-block p-3 rounded w-100 h-100" for="pay_qris">
-                                        <div class="fw-bold"><i class="fas fa-mobile-alt"></i> QRIS / E-Wallet</div>
-                                        <small class="text-muted">GoPay, OVO, ShopeePay, DANA</small>
-                                    </label>
-                                </div>
-                                <div class="col-sm-6">
-                                    <input type="radio" class="btn-check" name="metode_pembayaran"
-                                           id="pay_va" value="VA"
-                                           {{ old('metode_pembayaran') == 'VA' ? 'checked' : '' }}>
-                                    <label class="payment-card d-block p-3 rounded w-100 h-100" for="pay_va">
-                                        <div class="fw-bold"><i class="fas fa-university"></i> Virtual Account</div>
-                                        <small class="text-muted">BCA, BNI, BRI, Mandiri</small>
-                                    </label>
-                                </div>
-                                <div class="col-sm-6">
-                                    <input type="radio" class="btn-check" name="metode_pembayaran"
-                                           id="pay_cc" value="CC"
-                                           {{ old('metode_pembayaran') == 'CC' ? 'checked' : '' }}>
-                                    <label class="payment-card d-block p-3 rounded w-100 h-100" for="pay_cc">
-                                        <div class="fw-bold"><i class="fas fa-credit-card"></i> Kartu Kredit / Debit</div>
-                                        <small class="text-muted">Visa, Mastercard</small>
-                                    </label>
-                                </div>
-                                <div class="col-sm-6">
-                                    <input type="radio" class="btn-check" name="metode_pembayaran"
-                                           id="pay_cod" value="COD"
-                                           {{ old('metode_pembayaran') == 'COD' ? 'checked' : '' }}>
-                                    <label class="payment-card d-block p-3 rounded w-100 h-100" for="pay_cod">
-                                        <div class="fw-bold"><i class="fas fa-money-bill-wave"></i> COD</div>
-                                        <small class="text-muted">Bayar tunai saat barang sampai</small>
-                                    </label>
-                                </div>
+                        @error('metode_pembayaran')
+                            <div class="p-3 bg-rose-50 border border-rose-100 text-rose-800 rounded-xl text-sm mb-4">
+                                {{ $message }}
                             </div>
+                        @enderror
 
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="relative">
+                                <input type="radio" class="btn-check" name="metode_pembayaran"
+                                       id="pay_qris" value="QRIS"
+                                       {{ old('metode_pembayaran', 'QRIS') == 'QRIS' ? 'checked' : '' }}>
+                                <label class="payment-card flex flex-col justify-between p-4 rounded-xl w-full h-full min-h-[100px]" for="pay_qris">
+                                    <span class="font-bold text-slate-700 flex items-center gap-2">
+                                        <x-heroicon-o-phone class="w-5 h-5 text-amber-500" /> QRIS / E-Wallet
+                                    </span>
+                                    <small class="text-slate-500 mt-2">GoPay, OVO, ShopeePay, DANA</small>
+                                </label>
+                            </div>
                             
+                            <div class="relative">
+                                <input type="radio" class="btn-check" name="metode_pembayaran"
+                                       id="pay_va" value="VA"
+                                       {{ old('metode_pembayaran') == 'VA' ? 'checked' : '' }}>
+                                <label class="payment-card flex flex-col justify-between p-4 rounded-xl w-full h-full min-h-[100px]" for="pay_va">
+                                    <span class="font-bold text-slate-700 flex items-center gap-2">
+                                        <x-heroicon-o-building-library class="w-5 h-5 text-amber-500" /> Virtual Account
+                                    </span>
+                                    <small class="text-slate-500 mt-2">BCA, BNI, BRI, Mandiri</small>
+                                </label>
+                            </div>
+                            
+                            <div class="relative">
+                                <input type="radio" class="btn-check" name="metode_pembayaran"
+                                       id="pay_cc" value="CC"
+                                       {{ old('metode_pembayaran') == 'CC' ? 'checked' : '' }}>
+                                <label class="payment-card flex flex-col justify-between p-4 rounded-xl w-full h-full min-h-[100px]" for="pay_cc">
+                                    <span class="font-bold text-slate-700 flex items-center gap-2">
+                                        <x-heroicon-o-credit-card class="w-5 h-5 text-amber-500" /> Kartu Kredit / Debit
+                                    </span>
+                                    <small class="text-slate-500 mt-2">Visa, Mastercard</small>
+                                </label>
+                            </div>
+                            
+                            <div class="relative">
+                                <input type="radio" class="btn-check" name="metode_pembayaran"
+                                       id="pay_cod" value="COD"
+                                       {{ old('metode_pembayaran') == 'COD' ? 'checked' : '' }}>
+                                <label class="payment-card flex flex-col justify-between p-4 rounded-xl w-full h-full min-h-[100px]" for="pay_cod">
+                                    <span class="font-bold text-slate-700 flex items-center gap-2">
+                                        <x-heroicon-o-banknotes class="w-5 h-5 text-amber-500" /> COD
+                                    </span>
+                                    <small class="text-slate-500 mt-2">Bayar tunai saat barang sampai</small>
+                                </label>
+                            </div>
                         </div>
                     </div>
 
                     {{-- SUBMIT --}}
-                    <div class="d-grid">
-                        <button type="submit" class="btn btn-primary btn-lg shadow">
-                            <i class="fas fa-paper-plane"></i> Buat Pesanan Sekarang
+                    <div>
+                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white font-extrabold text-lg shadow-lg hover:shadow-brand transition-all duration-300">
+                            <x-heroicon-o-paper-airplane class="w-5 h-5 transform rotate-45 -mt-0.5" /> Buat Pesanan Sekarang
                         </button>
                     </div>
 
@@ -205,47 +364,51 @@
             </div>
 
             {{-- KOLOM KANAN: RINGKASAN --}}
-            <div class="col-lg-4">
-                <div class="summary-card card border-0 shadow-sm">
-                    <div class="card-body p-4">
-                        <h5 class="fw-bold mb-3"><i class="fas fa-receipt"></i> Ringkasan Pesanan</h5>
+            <div class="lg:col-span-4 lg:sticky lg:top-24">
+                <div class="bg-white border border-slate-100 rounded-2xl shadow-sm p-6 md:p-8 space-y-6">
+                    <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2 pb-3 border-b border-slate-100 font-display">
+                        <x-heroicon-o-document-text class="w-5 h-5 text-amber-500" />
+                        Ringkasan Pesanan
+                    </h2>
 
+                    <div class="space-y-4 max-h-[300px] overflow-y-auto pr-1">
                         @foreach($keranjang as $item)
-                        <div class="d-flex justify-content-between mb-2 small">
-                            <span class="me-2" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-                                {{ $item->produk->nama }}
-                                <span class="text-muted">x{{ $item->jumlah }}</span>
-                            </span>
-                            <span class="text-nowrap">
+                        <div class="flex justify-between items-start gap-4 text-sm">
+                            <div class="flex-1 min-w-0">
+                                <p class="font-semibold text-slate-800 truncate" title="{{ $item->produk->nama }}">
+                                    {{ $item->produk->nama }}
+                                </p>
+                                <p class="text-slate-500 text-xs mt-0.5">Jumlah: x{{ $item->jumlah }}</p>
+                            </div>
+                            <span class="font-semibold text-slate-800 whitespace-nowrap">
                                 Rp {{ number_format($item->produk->harga * $item->jumlah, 0, ',', '.') }}
                             </span>
                         </div>
                         @endforeach
+                    </div>
 
-                        <hr>
-
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Subtotal</span>
-                            <span>Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+                    <div class="border-t border-slate-100 pt-4 space-y-3 text-sm">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Subtotal</span>
+                            <span class="font-semibold">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
                         </div>
 
-                        <div class="d-flex justify-content-between mb-2" id="ongkirRow" style="display:none!important;">
-                            <span class="text-muted" id="ongkirLabel">Ongkos Kirim</span>
-                            <span id="summaryOngkir" class="text-danger">-</span>
+                        <div class="flex justify-between text-slate-600 hidden" id="ongkirRow">
+                            <span id="ongkirLabel">Ongkos Kirim</span>
+                            <span id="summaryOngkir" class="font-semibold text-rose-500">-</span>
                         </div>
 
-                        <hr>
-
-                        <div class="d-flex justify-content-between">
-                            <span class="fw-bold fs-5">Total Bayar</span>
-                            <span class="fw-bold fs-5 text-primary" id="summaryTotal">
+                        <div class="border-t border-slate-100 pt-4 flex justify-between items-center">
+                            <span class="font-bold text-slate-800 text-base">Total Bayar</span>
+                            <span class="font-extrabold text-xl text-amber-600" id="summaryTotal">
                                 Rp {{ number_format($subtotal, 0, ',', '.') }}
                             </span>
                         </div>
+                    </div>
 
-                        <div id="estimasiInfo" class="alert alert-info mt-3 mb-0 py-2 small" style="display:none;">
-                            <i class="fas fa-truck"></i> <span id="estimasiText"></span>
-                        </div>
+                    <div id="estimasiInfo" class="p-3 bg-blue-50 border border-blue-100 text-blue-800 rounded-xl text-xs hidden flex items-center gap-2 animate-slide-up">
+                        <x-heroicon-o-truck class="w-5 h-5 text-blue-600 flex-shrink-0" />
+                        <span id="estimasiText"></span>
                     </div>
                 </div>
             </div>
@@ -257,52 +420,70 @@
 {{-- MODAL PETA --}}
 <div class="modal fade" id="mapModal" tabindex="-1" data-bs-backdrop="static">
     <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title"><i class="fas fa-map-marked-alt"></i> Pilih Lokasi Pengiriman</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <div class="modal-content !border-0 !rounded-2xl !shadow-soft-2xl">
+            <div class="modal-header !border-b !border-slate-100 !px-6 !py-4 flex justify-between items-center">
+                <h5 class="modal-title text-slate-800 font-bold text-lg flex items-center gap-2">
+                    <x-heroicon-o-map class="w-5 h-5 text-amber-500 animate-pulse" />
+                    Pilih Lokasi Pengiriman
+                </h5>
+                <button type="button" class="text-slate-400 hover:text-slate-600 transition" data-bs-dismiss="modal">
+                    <x-heroicon-o-x-mark class="w-6 h-6" />
+                </button>
             </div>
-            <div class="modal-body">
-                <div class="input-group mb-3">
-                    <input type="text" id="mapSearch" class="form-control"
+            <div class="modal-body !p-6">
+                <div class="flex flex-col sm:flex-row gap-2 mb-4">
+                    <input type="text" id="mapSearch" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none transition-all placeholder:text-slate-400 text-slate-700 bg-slate-50/30 text-sm"
                            placeholder="Cari alamat...">
-                    <button class="btn btn-primary" type="button" onclick="searchMapAddress()"><i class="fas fa-search"></i> Cari</button>
-                    <button class="btn btn-outline-secondary" type="button" onclick="getMyLocation()"><i class="fas fa-map-marker-alt"></i> Lokasi Saya</button>
+                    <div class="flex gap-2">
+                        <button class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition shadow-soft-sm" type="button" onclick="searchMapAddress()">
+                            <x-heroicon-o-magnifying-glass class="w-4 h-4" /> Cari
+                        </button>
+                        <button class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 font-semibold text-sm transition shadow-soft-sm" type="button" onclick="getMyLocation()">
+                            <x-heroicon-o-map-pin class="w-4 h-4" /> Lokasi Saya
+                        </button>
+                    </div>
                 </div>
+                
                 <div id="map"></div>
+                
                 {{-- Detail Alamat Terdeteksi (Gaya User) --}}
-                <div class="mt-3 p-3 border rounded-3 bg-white" id="detailedAddressBox" style="display:none;">
-                    <h6 class="fw-bold text-primary mb-3">Detail Lokasi Terdeteksi</h6>
-                    <div class="row g-2">
-                        <div class="col-6">
-                            <label class="form-label small mb-1">No. Rumah / Blok</label>
-                            <input type="text" id="map_house_number" class="form-control form-control-sm" placeholder="-">
+                <div class="mt-4 p-4 border border-slate-100 rounded-xl bg-slate-50/50" id="detailedAddressBox" style="display:none;">
+                    <h6 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-1.5">
+                        <x-heroicon-o-map-pin class="w-4 h-4 text-amber-500" /> Detail Lokasi Terdeteksi
+                    </h6>
+                    <div class="grid grid-cols-2 gap-3 mb-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">No. Rumah / Blok</label>
+                            <input type="text" id="map_house_number" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-700 bg-white" placeholder="-">
                         </div>
-                        <div class="col-6">
-                            <label class="form-label small mb-1">Jalan / Gang</label>
-                            <input type="text" id="map_road" class="form-control form-control-sm" placeholder="-">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Jalan / Gang</label>
+                            <input type="text" id="map_road" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-700 bg-white" placeholder="-">
                         </div>
-                        <div class="col-6">
-                            <label class="form-label small mb-1">Kelurahan / Desa</label>
-                            <input type="text" id="map_village" class="form-control form-control-sm" placeholder="-">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Kelurahan / Desa</label>
+                            <input type="text" id="map_village" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-700 bg-white" placeholder="-">
                         </div>
-                        <div class="col-6">
-                            <label class="form-label small mb-1">RT / RW</label>
-                            <input type="text" id="map_rtrw" class="form-control form-control-sm" placeholder="Isi manual">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">RT / RW</label>
+                            <input type="text" id="map_rtrw" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-700 bg-white" placeholder="Isi manual">
                         </div>
                     </div>
                     <div class="mt-2">
-                        <label class="form-label small mb-1">Alamat Lengkap Preview</label>
-                        <textarea id="map_full_address_preview" class="form-control form-control-sm" rows="2" readonly></textarea>
-                        <span id="mapLoadingText" class="text-muted small mt-1" style="display:none;">⏳ Mencari detail alamat...</span>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Alamat Lengkap Preview</label>
+                        <textarea id="map_full_address_preview" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-750 bg-slate-100/50" rows="2" readonly></textarea>
+                        <span id="mapLoadingText" class="text-slate-400 text-[10px] mt-1 hidden items-center gap-1">
+                            <span class="animate-spin inline-block w-3 h-3 border-2 border-slate-400 border-t-transparent rounded-full"></span>
+                            Mencari detail alamat...
+                        </span>
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-primary" id="confirmLocationBtn"
+            <div class="modal-footer !border-t !border-slate-100 !px-6 !py-4 flex justify-end gap-3">
+                <button type="button" class="px-4 py-2 border border-slate-200 rounded-xl text-sm font-semibold text-slate-655 hover:bg-slate-50 transition" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-amber-500 text-white font-semibold text-sm transition shadow-soft-sm" id="confirmLocationBtn"
                         onclick="confirmLocation()" disabled>
-                    <i class="fas fa-check-circle"></i> Gunakan Lokasi Ini
+                    <x-heroicon-o-check-circle class="w-4 h-4" /> Gunakan Lokasi Ini
                 </button>
             </div>
         </div>
@@ -363,9 +544,9 @@ document.getElementById('simpanAlamat')?.addEventListener('change', function() {
 
 window.useSavedAddress = function(id, nama, wa, alamat, destinationId, cityName) {
     document.querySelectorAll('.saved-address-card').forEach(c => {
-        c.classList.remove('border-primary', 'bg-light');
+        c.classList.remove('border-amber-500', 'bg-amber-50/50');
     });
-    event.currentTarget.classList.add('border-primary', 'bg-light');
+    event.currentTarget.classList.add('border-amber-500', 'bg-amber-50/50');
 
     document.querySelector('[name="nama_pembeli"]').value  = nama;
     document.querySelector('[name="nomor_wa"]').value      = wa;
@@ -433,7 +614,7 @@ document.getElementById('mapModal')?.addEventListener('shown.bs.modal', function
 
         // Custom Icons
         const StoreIcon = L.divIcon({
-            html: '<i class="fas fa-store"></i>',
+            html: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-amber-600 bg-white rounded-full p-1 shadow-md border border-amber-500"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z" /></svg>',
             className: 'custom-div-icon',
             iconSize: [30, 30],
             iconAnchor: [15, 15]
@@ -469,7 +650,7 @@ document.getElementById('mapModal')?.addEventListener('shown.bs.modal', function
 function placeMarker(latlng) {
     if (marker) map.removeLayer(marker);
     const HomeIcon = L.divIcon({
-        html: '<i class="fas fa-map-marker-alt"></i>',
+        html: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-rose-500 drop-shadow-md"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>',
         className: 'custom-div-icon',
         iconSize: [30, 30],
         iconAnchor: [15, 30]
@@ -486,7 +667,10 @@ function placeMarker(latlng) {
 
 async function reverseGeocode(lat, lng) {
     const loadingText = document.getElementById('mapLoadingText');
-    if (loadingText) loadingText.style.display = 'block';
+    if (loadingText) {
+        loadingText.classList.remove('hidden');
+        loadingText.classList.add('flex');
+    }
 
     try {
         // Tambahkan &zoom=18 dan &accept-language=id agar data sedetail mungkin dan dalam Bahasa Indonesia
@@ -496,7 +680,10 @@ async function reverseGeocode(lat, lng) {
         );
         const data = await res.json();
 
-        if (loadingText) loadingText.style.display = 'none';
+        if (loadingText) {
+            loadingText.classList.remove('flex');
+            loadingText.classList.add('hidden');
+        }
 
         if (data?.address) {
             selectedAddress = data;
@@ -532,7 +719,10 @@ async function reverseGeocode(lat, lng) {
             marker.bindPopup(popupContent).openPopup();
         }
     } catch(e) {
-        if (loadingText) loadingText.style.display = 'none';
+        if (loadingText) {
+            loadingText.classList.remove('flex');
+            loadingText.classList.add('hidden');
+        }
         console.warn('Reverse geocode error:', e.message);
     }
 }
@@ -560,10 +750,10 @@ window.searchMapAddress = async function() {
             placeMarker(latlng);
             reverseGeocode(validResult.lat, validResult.lon);
         } else {
-            Swal.fire({ icon: 'warning', title: 'Tidak Ditemukan', text: 'Alamat tidak ditemukan di sekitar area tujuan.', confirmButtonColor: '#0d6efd' });
+            Swal.fire({ icon: 'warning', title: 'Tidak Ditemukan', text: 'Alamat tidak ditemukan di sekitar area tujuan.', confirmButtonColor: '#EAB308' });
         }
     } catch(e) {
-        Swal.fire({ icon: 'error', title: 'Gagal', text: 'Gagal mencari alamat. Periksa koneksi.', confirmButtonColor: '#0d6efd' });
+        Swal.fire({ icon: 'error', title: 'Gagal', text: 'Gagal mencari alamat. Periksa koneksi.', confirmButtonColor: '#EAB308' });
         console.warn('Search map error:', e.message);
     }
 }
@@ -575,7 +765,7 @@ window.getMyLocation = function() {
             icon: 'warning',
             title: 'Koneksi Tidak Aman (HTTP)',
             text: 'Fitur "Lokasi Saya" diblokir oleh browser karena situs tidak menggunakan koneksi aman HTTPS. Silakan gunakan kolom pencarian alamat atau akses situs via HTTPS/localhost.',
-            confirmButtonColor: '#0d6efd'
+            confirmButtonColor: '#EAB308'
         });
         return;
     }
@@ -585,7 +775,7 @@ window.getMyLocation = function() {
             icon: 'warning', 
             title: 'Tidak Didukung', 
             text: 'Browser Anda tidak mendukung fitur pendeteksi lokasi (Geolocation).', 
-            confirmButtonColor: '#0d6efd' 
+            confirmButtonColor: '#EAB308' 
         });
         return;
     }
@@ -625,7 +815,7 @@ window.getMyLocation = function() {
                 icon: 'error', 
                 title: 'Pelacakan Gagal', 
                 text: errMsg, 
-                confirmButtonColor: '#0d6efd' 
+                confirmButtonColor: '#EAB308' 
             });
         },
         {
@@ -693,7 +883,7 @@ window.confirmLocation = async function() {
             icon: 'warning',
             title: 'Lokasi Belum Terpilih',
             text: 'Silakan pilih lokasi pada peta terlebih dahulu.',
-            confirmButtonColor: '#0d6efd'
+            confirmButtonColor: '#EAB308'
         });
         return;
     }
@@ -729,12 +919,12 @@ window.confirmLocation = async function() {
 
     const mapAddressPreview = document.getElementById('mapAddressPreview');
     if (mapAddressPreview) {
-        mapAddressPreview.style.display = 'block';
+        mapAddressPreview.classList.remove('hidden');
     }
 
     // Reset highlight saved address
     document.querySelectorAll('.saved-address-card').forEach(c => {
-        c.classList.remove('border-primary', 'bg-light');
+        c.classList.remove('border-amber-500', 'bg-amber-50/50');
     });
 
     // Pindahkan fokus KELUAR dari modal SEBELUM modal ditutup untuk mencegah bug aria-hidden
@@ -822,20 +1012,20 @@ document.getElementById('destinationSearch')?.addEventListener('input', function
     const dropdown = document.getElementById('destinationDropdown');
 
     if (keyword.length < MIN_SEARCH_CHARS) {
-        dropdown.style.display = 'none';
+        dropdown.classList.add('hidden');
         lastSearchKeyword = '';
         return;
     }
 
-    dropdown.innerHTML     = '<div class="destination-item text-muted">⏳ Mengetik...</div>';
-    dropdown.style.display = 'block';
+    dropdown.innerHTML     = '<div class="destination-item text-slate-450">⏳ Mengetik...</div>';
+    dropdown.classList.remove('hidden');
     debouncedSearch(keyword);
 });
 
 document.getElementById('destinationSearch')?.addEventListener('blur', function() {
     if (!isSelectingDestination) {
         setTimeout(() => {
-            document.getElementById('destinationDropdown').style.display = 'none';
+            document.getElementById('destinationDropdown').classList.add('hidden');
         }, 150);
     }
 });
@@ -844,8 +1034,8 @@ async function doSearchDestination(keyword) {
     const dropdown = document.getElementById('destinationDropdown');
     if (!dropdown || keyword.length < MIN_SEARCH_CHARS) return;
 
-    dropdown.innerHTML     = '<div class="destination-item text-muted"><i class="fas fa-search"></i> Mencari...</div>';
-    dropdown.style.display = 'block';
+    dropdown.innerHTML     = '<div class="destination-item text-slate-450 flex items-center gap-1.5"><span class="animate-spin inline-block w-3.5 h-3.5 border-2 border-amber-500 border-t-transparent rounded-full"></span> Mencari...</div>';
+    dropdown.classList.remove('hidden');
 
     try {
         const res  = await fetch(`{{ route('ongkir.search') }}?search=${encodeURIComponent(keyword)}`);
@@ -857,7 +1047,7 @@ async function doSearchDestination(keyword) {
         dropdown.innerHTML = '';
 
         if (data.error || !Array.isArray(data) || data.length === 0) {
-            dropdown.innerHTML = '<div class="destination-item text-muted">Tidak ditemukan</div>';
+            dropdown.innerHTML = '<div class="destination-item text-slate-450">Tidak ditemukan</div>';
             return;
         }
 
@@ -870,7 +1060,7 @@ async function doSearchDestination(keyword) {
                 e.preventDefault();
                 isSelectingDestination = true;
                 selectDestination(item);
-                dropdown.style.display = 'none';
+                dropdown.classList.add('hidden');
                 setTimeout(() => isSelectingDestination = false, 200);
             });
             dropdown.appendChild(div);
@@ -878,7 +1068,7 @@ async function doSearchDestination(keyword) {
 
     } catch(e) {
         console.warn('Search error:', e.message);
-        dropdown.innerHTML = '<div class="destination-item text-muted">Gagal memuat. Coba lagi.</div>';
+        dropdown.innerHTML = '<div class="destination-item text-slate-455">Gagal memuat. Coba lagi.</div>';
     }
 }
 
@@ -915,7 +1105,7 @@ async function autoSearchDestination(keyword, fallbackKeyword = null) {
                     icon: 'info',
                     title: 'Periksa Kembali',
                     text: `Sistem memilih "${data[0].label}" berdasarkan peta. Pastikan ini sesuai. Jika tidak, silakan cari manual di kolom pencarian.`,
-                    confirmButtonColor: '#0d6efd'
+                    confirmButtonColor: '#EAB308'
                 }).then(() => {
                     forceUnlockScroll();
                 });
@@ -929,7 +1119,7 @@ async function autoSearchDestination(keyword, fallbackKeyword = null) {
                 icon: 'warning',
                 title: 'Tidak Ditemukan',
                 text: `Kecamatan "${keyword}" dari peta tidak ditemukan di database pengiriman. Silakan ketik dan cari manual di form.`,
-                confirmButtonColor: '#0d6efd'
+                confirmButtonColor: '#EAB308'
             }).then(() => {
                 document.getElementById('destinationSearch').focus();
                 doSearchDestination(keyword);
@@ -949,19 +1139,19 @@ function selectDestination(item) {
 
     // Isi search box dengan label kecamatan
     document.getElementById('destinationSearch').value     = item.label;
-    document.getElementById('destinationDropdown').style.display = 'none';
+    document.getElementById('destinationDropdown').classList.add('hidden');
 
     // Tampilkan badge kecamatan terpilih
     const elSelText = document.getElementById('destinationSelectedText');
     const elSelBox  = document.getElementById('destinationSelected');
     if (elSelText) elSelText.textContent  = item.label;
-    if (elSelBox)  elSelBox.style.display = 'block';
+    if (elSelBox)  elSelBox.classList.remove('hidden');
 
     // <i class="fas fa-exclamation-triangle"></i> Kecamatan TIDAK boleh mengisi textarea alamat_lengkap — user isi manual
     // (Textarea #input_alamat TIDAK disentuh di sini)
 
     document.querySelectorAll('.saved-address-card').forEach(c => {
-        c.classList.remove('border-primary', 'bg-light');
+        c.classList.remove('border-amber-500', 'bg-amber-50/50');
     });
 
     debouncedCalculate(String(item.id), DEFAULT_WEIGHT);
@@ -971,7 +1161,7 @@ document.addEventListener('click', function(e) {
     const search   = document.getElementById('destinationSearch');
     const dropdown = document.getElementById('destinationDropdown');
     if (search && dropdown && !e.target.closest('#destinationSearch') && !e.target.closest('#destinationDropdown')) {
-        dropdown.style.display = 'none';
+        dropdown.classList.add('hidden');
     }
 });
 
@@ -1000,14 +1190,19 @@ window.toggleMoreCouriers = function() {
     if (!moreSection) return;
 
     moreExpanded = !moreExpanded;
-    moreSection.style.display = moreExpanded ? 'flex' : 'none';
+    if (moreExpanded) {
+        moreSection.classList.remove('hidden');
+        moreSection.classList.add('grid');
+    } else {
+        moreSection.classList.remove('grid');
+        moreSection.classList.add('hidden');
+    }
     if (icon) icon.textContent = moreExpanded ? '▲' : '▼';
     if (btn) btn.innerHTML = `<span id="expandIcon">${moreExpanded ? '▲' : '▼'}</span> ${moreExpanded ? 'Sembunyikan' : 'Lihat lebih banyak opsi'}`;
 }
 
 function buildKurirCard(item) {
     const col     = document.createElement('div');
-    col.className = 'col-sm-6 col-lg-4';
     col.innerHTML = `
         <div class="kurir-card"
              data-courier="${item.courier}"
@@ -1019,13 +1214,13 @@ function buildKurirCard(item) {
                 <span class="kurir-card__service">${item.service}</span>
             </div>
             <div class="kurir-card__price">Rp ${Number(item.cost).toLocaleString('id-ID')}</div>
-            <div class="kurir-card__etd"><i class="fas fa-box"></i> Estimasi ${item.etd}</div>
+            <div class="kurir-card__etd flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg> Estimasi ${item.etd}</div>
         </div>
     `;
     col.querySelector('.kurir-card').addEventListener('click', function() {
         selectKurir(this, item.courier, item.service, item.cost, item.etd);
     });
-    return col;
+    return col.firstElementChild;
 }
 
 async function calculateOngkir(destinationId, weight = DEFAULT_WEIGHT) {
@@ -1043,11 +1238,11 @@ async function calculateOngkir(destinationId, weight = DEFAULT_WEIGHT) {
     const loading           = document.getElementById('ongkirLoading');
 
     // Reset UI — tampilkan section & spinner, sembunyikan error
-    if (kurirSection)      kurirSection.style.display = 'block';
-    if (loading)           loading.style.display      = 'block';
+    if (kurirSection)      kurirSection.classList.remove('hidden');
+    if (loading)           loading.classList.remove('hidden');
     if (cheapestContainer) cheapestContainer.innerHTML = '';
-    if (moreContainer)     { moreContainer.innerHTML = ''; moreContainer.style.display = 'none'; }
-    if (expandWrapper)     expandWrapper.style.display = 'none';
+    if (moreContainer)     { moreContainer.innerHTML = ''; moreContainer.classList.add('hidden'); }
+    if (expandWrapper)     expandWrapper.classList.add('hidden');
     moreExpanded = false;
 
     selectedOngkir = 0;
@@ -1069,14 +1264,14 @@ async function calculateOngkir(destinationId, weight = DEFAULT_WEIGHT) {
         if (currentFetchId !== calculateFetchId) return;
 
         // Selalu sembunyikan spinner setelah response diterima
-        if (loading) loading.style.display = 'none';
+        if (loading) loading.classList.add('hidden');
 
         if (res.status === 429) {
             Swal.fire({
                 icon: 'warning',
                 title: 'Terlalu Banyak Permintaan',
                 text: 'Sistem sedang memproses. Tunggu sebentar lalu coba lagi.',
-                confirmButtonColor: '#0d6efd'
+                confirmButtonColor: '#EAB308'
             });
             return;
         }
@@ -1089,7 +1284,7 @@ async function calculateOngkir(destinationId, weight = DEFAULT_WEIGHT) {
                 icon: 'warning',
                 title: 'Kuota Habis',
                 text: 'Maaf, kuota harian perhitungan ongkir telah habis. Silakan hubungi admin atau isi alamat manual.',
-                confirmButtonColor: '#0d6efd',
+                confirmButtonColor: '#EAB308',
                 confirmButtonText: 'Mengerti'
             });
             return;
@@ -1101,7 +1296,7 @@ async function calculateOngkir(destinationId, weight = DEFAULT_WEIGHT) {
                 icon: 'error',
                 title: 'Ongkir Gagal',
                 text: data.error || 'Ongkir tidak tersedia untuk tujuan ini.',
-                confirmButtonColor: '#0d6efd'
+                confirmButtonColor: '#EAB308'
             });
             return;
         }
@@ -1115,7 +1310,7 @@ async function calculateOngkir(destinationId, weight = DEFAULT_WEIGHT) {
                 icon: 'error',
                 title: 'Tidak Ada Kurir',
                 text: 'Tidak ada layanan kurir tersedia untuk tujuan ini. Coba pilih kecamatan yang lain.',
-                confirmButtonColor: '#0d6efd'
+                confirmButtonColor: '#EAB308'
             });
             return;
         }
@@ -1142,18 +1337,18 @@ async function calculateOngkir(destinationId, weight = DEFAULT_WEIGHT) {
 
         // 2) Tampilkan tombol expand jika ada opsi tambahan
         if (hasMoreOptions && expandWrapper) {
-            expandWrapper.style.display = 'block';
+            expandWrapper.classList.remove('hidden');
         }
 
     } catch(e) {
         if (currentFetchId !== calculateFetchId) return;
         
-        if (loading) loading.style.display = 'none';
+        if (loading) loading.classList.add('hidden');
         Swal.fire({
             icon: 'error',
             title: 'Kesalahan Jaringan',
             text: 'Gagal menghitung ongkir. Periksa koneksi internet Anda.',
-            confirmButtonColor: '#0d6efd'
+            confirmButtonColor: '#EAB308'
         });
         console.warn('calculateOngkir error:', e.message);
     }
@@ -1175,7 +1370,7 @@ function selectKurir(el, courier, service, cost, etd) {
     const estimasiText = document.getElementById('estimasiText');
     const estimasiInfo = document.getElementById('estimasiInfo');
     if (estimasiText) estimasiText.textContent   = `${courier} ${service} - Estimasi ${etd}`;
-    if (estimasiInfo) estimasiInfo.style.display = 'block';
+    if (estimasiInfo) estimasiInfo.classList.remove('hidden');
 }
 
 function updateTotal() {
@@ -1185,18 +1380,13 @@ function updateTotal() {
     const summaryTotal  = document.getElementById('summaryTotal');
 
     if (selectedOngkir > 0) {
-        if (ongkirRow)     ongkirRow.style.setProperty('display', 'flex', 'important');
+        if (ongkirRow)     ongkirRow.classList.remove('hidden');
         if (summaryOngkir) summaryOngkir.textContent = 'Rp ' + Number(selectedOngkir).toLocaleString('id-ID');
     } else {
-        if (ongkirRow) ongkirRow.style.setProperty('display', 'none', 'important');
+        if (ongkirRow) ongkirRow.classList.add('hidden');
     }
     if (summaryTotal) summaryTotal.textContent = 'Rp ' + total.toLocaleString('id-ID');
 }
-
-// ============================================
-// COD INFO TOGGLE
-// ============================================
-// (Dihapus karena elemen infoCod telah dihapus dari view, alert COD diserahkan ke sistem lain bila perlu)
 
 // ============================================
 // VALIDASI SUBMIT FORM (SweetAlert2)
@@ -1212,7 +1402,7 @@ document.getElementById('checkoutForm')?.addEventListener('submit', function(e) 
             icon: 'warning',
             title: 'Tujuan Belum Dipilih',
             text: 'Pilih kecamatan/kelurahan tujuan pengiriman terlebih dahulu.',
-            confirmButtonColor: '#0d6efd'
+            confirmButtonColor: '#EAB308'
         }).then(() => document.getElementById('destinationSearch')?.focus());
         return;
     }
@@ -1222,7 +1412,7 @@ document.getElementById('checkoutForm')?.addEventListener('submit', function(e) 
             icon: 'warning',
             title: 'Kurir Belum Dipilih',
             text: 'Pilih kurir pengiriman terlebih dahulu.',
-            confirmButtonColor: '#0d6efd'
+            confirmButtonColor: '#EAB308'
         }).then(() => document.getElementById('kurirSection')?.scrollIntoView({ behavior: 'smooth' }));
         return;
     }
@@ -1232,7 +1422,7 @@ document.getElementById('checkoutForm')?.addEventListener('submit', function(e) 
             icon: 'warning',
             title: 'Metode Pembayaran',
             text: 'Pilih metode pembayaran terlebih dahulu.',
-            confirmButtonColor: '#0d6efd'
+            confirmButtonColor: '#EAB308'
         });
         return;
     }
@@ -1246,7 +1436,7 @@ document.getElementById('checkoutForm')?.addEventListener('submit', function(e) 
             icon: 'warning',
             title: 'Label Alamat Kosong',
             text: 'Isi label alamat (contoh: Rumah, Kantor) untuk menyimpan alamat.',
-            confirmButtonColor: '#0d6efd'
+            confirmButtonColor: '#EAB308'
         }).then(() => labelAlamat.focus());
         return;
     }
@@ -1257,4 +1447,3 @@ document.getElementById('checkoutForm')?.addEventListener('submit', function(e) 
 }); // End of DOMContentLoaded
 </script>
 @endpush
-

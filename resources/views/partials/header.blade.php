@@ -59,16 +59,9 @@
                 </li>
                 
                 @auth
-                    <!-- Cart with Badge -->
+                    <!-- Cart with Badge (Livewire) -->
                     <li class="relative">
-                        <a href="{{ route('keranjang.index') }}" class="flex items-center justify-center text-gray-655 hover:text-indigo-605 hover:bg-indigo-50/50 p-2.5 rounded-xl transition-all duration-300 {{ request()->routeIs('keranjang.index') ? 'text-indigo-600 bg-indigo-50/50' : '' }}" aria-label="Keranjang Belanja">
-                            <div class="relative flex items-center">
-                                <x-heroicon-o-shopping-cart class="w-5 h-5" />
-                                @if(($cartCount ?? 0) > 0)
-                                    <span class="absolute -top-3.5 -right-3 bg-gradient-to-r from-red-500 to-danger text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-soft-sm border-2 border-white">{{ $cartCount }}</span>
-                                @endif
-                            </div>
-                        </a>
+                        <livewire:header-cart-count />
                     </li>
                     
                     <!-- User Dropdown (Alpine.js) -->
@@ -107,19 +100,7 @@
                                 <span>Produk</span>
                             </a>
                             
-                            <a href="{{ route('wishlist.index') }}" class="flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50/50 hover:text-indigo-600 transition-all duration-300 no-underline">
-                                <span class="flex items-center gap-3">
-                                    @if(($wishlistCount ?? 0) > 0)
-                                        <x-heroicon-s-heart class="w-4 h-4 text-danger" />
-                                    @else
-                                        <x-heroicon-o-heart class="w-4 h-4 text-gray-400" />
-                                    @endif
-                                    <span>Wishlist</span>
-                                </span>
-                                @if(($wishlistCount ?? 0) > 0)
-                                    <span class="bg-danger text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">{{ $wishlistCount }}</span>
-                                @endif
-                            </a>
+                            <livewire:header-wishlist-count />
                             
                             <a href="{{ route('transaksi.riwayat') }}" class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50/50 hover:text-indigo-600 transition-all duration-300 no-underline">
                                 <x-heroicon-o-clock class="w-4 h-4 text-gray-400" />
