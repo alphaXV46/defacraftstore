@@ -39,7 +39,7 @@ export default defineConfig(({ command, mode }) => {
                     'resources/css/transaksi-riwayat.css',
                     'resources/css/transaksi-show.css',
                     'resources/css/transaksi-success.css',
-                    'resources/css/layouts-auth.css',
+
                     'resources/css/admin-dashboard.css',
                     'resources/css/admin-transaksi-show.css'
                 ],
