@@ -40,6 +40,8 @@
 
     <!-- Stack untuk CSS khusus per halaman -->
     @stack('styles')
+
+    @livewireStyles
 </head>
 <body>
 
@@ -139,6 +141,7 @@
         }
     </script>
 
+    @livewireScripts
     @stack('scripts')
 </body>
 </html>

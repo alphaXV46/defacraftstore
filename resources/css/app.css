@@ -27,3 +27,9 @@
     font-display: swap;
     src: url("@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2") format("woff2");
 }
+
+/* Tailwind CSS Directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+

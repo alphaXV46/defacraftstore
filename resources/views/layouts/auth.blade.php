@@ -18,6 +18,8 @@
     @vite(['resources/css/app.css', 'resources/css/layouts-auth.css', 'resources/js/app.js'])
     
     @stack('styles')
+
+    @livewireStyles
 </head>
 <body>
     <!-- Background Elements -->
@@ -60,6 +62,7 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     
+    @livewireScripts
     @stack('scripts')
 </body>
 </html>
