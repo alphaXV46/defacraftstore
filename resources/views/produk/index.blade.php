@@ -3,153 +3,70 @@
 @section('title', 'Semua Produk - DefaCraftStore')
 
 @section('content')
-<div class="container py-5">
-    <h1 class="fw-bold mb-4">Semua Produk <i class="fas fa-shopping-bag"></i></h1>
+<div class="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-12">
+    <div class="flex items-center gap-3 mb-8">
+        <h1 class="font-display font-extrabold text-4xl text-gray-800 flex items-center gap-3">
+            <span>Semua Produk</span>
+            <x-heroicon-o-shopping-bag class="w-8 h-8 text-indigo-650" />
+        </h1>
+    </div>
     
-    <!-- Filter & Search -->
-    <div class="row mb-4">
-        <div class="col-md-12">
-            <form action="{{ route('produk.index') }}" method="GET" class="row g-3">
-                <!-- Search -->
-                <div class="col-md-6">
-                    <input type="text" name="search" class="form-control" 
-                           placeholder="Cari produk..." value="{{ request('search') }}">
-                </div>
-                
-                <!-- Filter Kategori -->
-                <div class="col-md-4">
-                    <select name="kategori" class="form-select">
-                        <option value="">Semua Kategori</option>
-                        @foreach($kategori as $kat)
-                            @php
-                                $selected = false;
-                                $reqKategori = request('kategori');
-                                if ($reqKategori != '') {
-                                    if (is_numeric($reqKategori)) {
-                                        $selected = ($reqKategori == $kat->id);
-                                    } else {
-                                        $selected = ($reqKategori == $kat->nama || $reqKategori == $kat->slug);
-                                    }
+    <!-- Filter & Search Form -->
+    <div class="mb-10 bg-slate-50/55 p-6 rounded-2xl border border-gray-100/80">
+        <form action="{{ route('produk.index') }}" method="GET" class="grid grid-cols-1 md:grid-cols-12 gap-4 m-0">
+            <!-- Search Input -->
+            <div class="md:col-span-6">
+                <input 
+                    type="text" 
+                    name="search" 
+                    class="w-full px-5 py-3 border border-gray-200/80 rounded-xl outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all duration-300 text-sm bg-white text-dark" 
+                    placeholder="Cari produk lucu dan unik..." 
+                    value="{{ request('search') }}"
+                >
+            </div>
+            
+            <!-- Category Select -->
+            <div class="md:col-span-4">
+                <select name="kategori" class="w-full px-5 py-3 border border-gray-200/80 rounded-xl outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all duration-300 text-sm bg-white text-gray-700 cursor-pointer">
+                    <option value="">Semua Kategori</option>
+                    @foreach($kategori as $kat)
+                        @php
+                            $selected = false;
+                            $reqKategori = request('kategori');
+                            if ($reqKategori != '') {
+                                if (is_numeric($reqKategori)) {
+                                    $selected = ($reqKategori == $kat->id);
+                                } else {
+                                    $selected = ($reqKategori == $kat->nama || $reqKategori == $kat->slug);
                                 }
-                                $optionEmotes = [
-                                    'Blind Box' => '<i class="fas fa-gift" style="color: #FFD700;"></i>',
-                                    'Action Figure' => '<i class="fas fa-bolt" style="color: #FFD700;"></i>',
-                                    'Boneka' => '<i class="fas fa-paw" style="color: #FFD700;"></i>',
-                                ];
-                                $optionEmote = $optionEmotes[$kat->nama] ?? '<i class="fas fa-folder" style="color: #FFD700;"></i>';
-                            @endphp
-                            <option value="{{ $kat->id }}" {{ $selected ? 'selected' : '' }}>
-                                {!! $optionEmote !!} {{ $kat->nama }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-                
-                <!-- Button -->
-                <div class="col-md-2">
-                    <button type="submit" class="btn btn-primary w-100">Filter</button>
-                </div>
-            </form>
-        </div>
+                            }
+                        @endphp
+                        <option value="{{ $kat->id }}" {{ $selected ? 'selected' : '' }}>
+                            {{ $kat->nama }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            
+            <!-- Filter Button -->
+            <div class="md:col-span-2">
+                <x-button type="submit" variant="primary" class="w-full py-3.5 rounded-xl text-sm font-bold shadow-brand-sm">
+                    Filter
+                </x-button>
+            </div>
+        </form>
     </div>
     
     <!-- Daftar Produk -->
     @if($produk->isEmpty())
-        <div class="alert alert-warning text-center">
+        <div class="max-w-md mx-auto text-center p-8 bg-amber-50/50 rounded-xl border border-amber-100 text-amber-800 font-medium">
             Tidak ada produk yang ditemukan.
         </div>
     @else
-        <div class="row g-4">
-            @foreach($produk as $item)
-                <div class="col-md-3 col-sm-6">
-                    <div class="card h-100">
-                        <!-- BUTTON LOVE 👇 -->
-                        <button type="button" 
-                                class="btn-love-sticker"
-                                onclick="toggleWishlist({{ $item->id }}, this)"
-                                data-produk-id="{{ $item->id }}">
-                            @if(auth()->check() && auth()->user()->hasWishlist($item->id))
-                                <span class="love-emoji" title="Hapus dari Wishlist">❤️</span>
-                            @else
-                                <span class="love-emoji" title="Tambah ke Wishlist">🤍</span>
-                            @endif
-                        </button>
-
-                        <!-- DISKON BADGE -->
-                        @if($item->harga_diskon && $item->harga_diskon < $item->harga)
-                            @php
-                                $persenDiskon = round((($item->harga - $item->harga_diskon) / $item->harga) * 100);
-                            @endphp
-                            <div class="badge bg-danger position-absolute mt-3 ms-3" style="z-index: 2; padding: 0.5rem 0.8rem; font-size: 0.85rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                                Hemat {{ $persenDiskon }}%
-                            </div>
-                        @endif
-                        
-                        @php 
-                            $pathBunglon = 'images/produk/' . $item->gambar;
-                            $pathOlif = 'uploads/produk/' . $item->gambar;
-                        @endphp
-
-                        @if($item->gambar && file_exists(public_path($pathBunglon)))
-                            <img src="{{ asset($pathBunglon) }}"
-                                 class="card-img-top" alt="{{ $item->nama }}"
-                                 width="300" height="200" style="object-fit: cover;"
-                                 loading="lazy" decoding="async">
-                        @elseif($item->gambar && file_exists(public_path($pathOlif)))
-                            <img src="{{ asset($pathOlif) }}"
-                                 class="card-img-top" alt="{{ $item->nama }}"
-                                 width="300" height="200" style="object-fit: cover;"
-                                 loading="lazy" decoding="async">
-                        @else
-                            <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center text-white" style="height: 200px;">
-                                <span class="fs-1"><i class="fas fa-box"></i></span>
-                            </div>
-                        @endif
-                        
-                        <div class="card-body d-flex flex-column">
-                            <!-- Kategori sebagai badge -->
-                            <span class="badge badge-custom mb-2 align-self-start" style="z-index: 1;">
-                                @php
-                                    $catName = $item->kategori->nama ?? $item->kategori ?? 'Tanpa Kategori';
-                                    $emotes = [
-                                        'Blind Box' => '<i class="fas fa-gift" style="color: #FFD700;"></i>',
-                                        'Action Figure' => '<i class="fas fa-bolt" style="color: #FFD700;"></i>',
-                                        'Boneka' => '<i class="fas fa-paw" style="color: #FFD700;"></i>',
-                                    ];
-                                    $emote = $emotes[$catName] ?? '<i class="fas fa-folder" style="color: #FFD700;"></i>';
-                                @endphp
-                                {!! $emote !!} {{ $catName }}
-                            </span>
-                            
-                            <h2 class="card-title h5">{{ $item->nama }}</h2>
-                            
-                            <!-- Deskripsi dengan jarak dan batas tinggi -->
-                            <p class="card-text text-muted small flex-grow-1 mb-2" style="min-height: 60px;">
-                                {{ Str::limit($item->deskripsi, 60) }}
-                            </p>
-                            
-                            <!-- Harga Logic -->
-                            <div class="mb-3">
-                                @if($item->harga_diskon && $item->harga_diskon > 0)
-                                    <span class="text-muted text-decoration-line-through small" style="opacity: 0.7;">
-                                        Rp {{ number_format($item->harga, 0, ',', '.') }}
-                                    </span><br>
-                                    <div class="price-tag d-inline-block text-danger">
-                                        Rp {{ number_format($item->harga_diskon, 0, ',', '.') }}
-                                    </div>
-                                @else
-                                    <div class="price-tag d-inline-block">
-                                        Rp {{ number_format($item->harga, 0, ',', '.') }}
-                                    </div>
-                                @endif
-                            </div>
-                            
-                            <a href="{{ route('produk.show', $item->id) }}" 
-                               class="btn btn-primary w-100 mt-auto">
-                                Lihat Detail
-                            </a>
-                        </div>
-                    </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            @foreach($produk as $index => $item)
+                <div>
+                    @include('partials.product-card', ['item' => $item, 'index' => $index])
                 </div>
             @endforeach
         </div>

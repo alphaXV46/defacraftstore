@@ -31,8 +31,6 @@ export default defineConfig(({ command, mode }) => {
                     'resources/css/app.css', 
                     'resources/js/app.js',
 
-                    'resources/css/home.css',
-                    'resources/css/produk-show.css',
                     'resources/css/profile-edit.css',
                     'resources/css/keranjang-index.css',
                     'resources/css/transaksi-checkout.css',

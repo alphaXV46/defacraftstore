@@ -1,4 +1,56 @@
-<svg class="abstract-art-svg" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid meet">
+<svg class="w-full h-full opacity-35" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6366f1" />
+            <stop offset="50%" stop-color="#a855f7" />
+            <stop offset="100%" stop-color="#06b6d4" />
+        </linearGradient>
+        <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ec4899" />
+            <stop offset="50%" stop-color="#f43f5e" />
+            <stop offset="100%" stop-color="#eab308" />
+        </linearGradient>
+    </defs>
+    <style>
+        .abstract-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            opacity: 0;
+            animation: draw-svg 3s ease-in-out forwards, float-svg 5s ease-in-out infinite alternate;
+        }
+        .abstract-circle {
+            opacity: 0;
+            animation: appear-svg 0.8s ease-in-out 2.5s forwards, pulse-svg 2.5s ease-in-out infinite alternate;
+        }
+        .abstract-path:nth-child(1) { animation-delay: 0.1s; }
+        .abstract-path:nth-child(2) { animation-delay: 0.2s; }
+        .abstract-path:nth-child(3) { animation-delay: 0.3s; }
+        .abstract-path:nth-child(4) { animation-delay: 0.4s; }
+        .abstract-path:nth-child(5) { animation-delay: 0.5s; }
+        .abstract-path:nth-child(6) { animation-delay: 0.6s; }
+        .abstract-path:nth-child(7) { animation-delay: 0.7s; }
+        .abstract-path:nth-child(8) { animation-delay: 0.8s; }
+        .abstract-path:nth-child(9) { animation-delay: 0.9s; }
+        .abstract-path:nth-child(10) { animation-delay: 1.0s; }
+        .abstract-path:nth-child(11) { animation-delay: 1.1s; }
+        .abstract-path:nth-child(12) { animation-delay: 1.2s; }
+        .abstract-path:nth-child(13) { animation-delay: 1.3s; }
+        .abstract-path:nth-child(14) { animation-delay: 1.4s; }
+        @keyframes draw-svg {
+            to { stroke-dashoffset: 0; opacity: 1; }
+        }
+        @keyframes appear-svg {
+            to { opacity: 1; transform: scale(1.2); }
+        }
+        @keyframes float-svg {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        @keyframes pulse-svg {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.4); opacity: 1; }
+        }
+    </style>
     <!-- Complex abstract shapes -->
     <path class="abstract-path" d="M50,200 Q150,100 250,200 T450,200" stroke="url(#grad1)" stroke-width="2.5" fill="none"/>
     <path class="abstract-path" d="M50,250 Q200,350 350,250 T450,250" stroke="url(#grad2)" stroke-width="2.5" fill="none"/>

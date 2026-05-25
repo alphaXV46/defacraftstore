@@ -2,223 +2,188 @@
 
 @section('title', $produk->nama . ' - DefaCraftStore')
 
-@push('styles')
-    @vite(['resources/css/produk-show.css'])
-@endpush
-
 @section('content')
-<div class="product-detail-page">
-    <div class="product-container">
+@php 
+    $pathBunglon = 'images/produk/' . $produk->gambar;
+    $pathOlif = 'uploads/produk/' . $produk->gambar; 
+    $imgSrc = '';
+    if ($produk->gambar && file_exists(public_path($pathBunglon))) {
+        $imgSrc = asset($pathBunglon);
+    } elseif ($produk->gambar && file_exists(public_path($pathOlif))) {
+        $imgSrc = asset($pathOlif);
+    }
+@endphp
+
+<div x-data="{ zoomed: false }" class="bg-slate-100 min-h-screen py-10 font-sans relative overflow-x-hidden">
+    <div class="max-w-4xl mx-auto px-4">
         <!-- Main Product Card -->
-        <div class="product-card">
-            <div class="product-content">
+        <div class="bg-white rounded-3xl border border-gray-150 shadow-soft-xl overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
                 <!-- Image Section -->
-                <div class="image-section">
-                    @php 
-                        $pathBunglon = 'images/produk/' . $produk->gambar;
-                        $pathOlif = 'uploads/produk/' . $produk->gambar; 
-                    @endphp
-                    @if($produk->gambar && file_exists(public_path($pathBunglon)))
-                        <img src="{{ asset($pathBunglon) }}"
-                             class="product-image" alt="{{ $produk->nama }}"
-                             width="600" height="600"
+                <div @click="zoomed = true" class="relative flex items-center justify-center bg-gray-50/50 p-8 min-h-[380px] border-b md:border-b-0 md:border-r border-gray-100 cursor-zoom-in group">
+                    @if($imgSrc)
+                        <img src="{{ $imgSrc }}"
+                             class="w-full h-full max-h-[340px] max-w-[340px] object-contain rounded-2xl shadow-soft-lg border-4 border-white bg-white/80 p-4 group-hover:scale-[1.03] transition-transform duration-500" 
+                             alt="{{ $produk->nama }}"
                              loading="eager" fetchpriority="high" decoding="sync">
-                    @elseif($produk->gambar && file_exists(public_path($pathOlif)))
-                        <img src="{{ asset($pathOlif) }}"
-                             class="product-image" alt="{{ $produk->nama }}"
-                             width="600" height="600"
-                             loading="eager" fetchpriority="high" decoding="sync">
+                        <!-- Zoom Hint -->
+                        <span class="absolute bottom-4 right-4 bg-black/50 backdrop-blur-sm text-white text-[10px] font-bold px-3 py-1 rounded-full z-10 pointer-events-none">🔍 Klik untuk memperbesar</span>
                     @else
-                        <div class="placeholder-image">
-                            <span class="placeholder-icon"><i class="fas fa-box"></i></span>
+                        <div class="w-full h-full min-h-[300px] flex items-center justify-center bg-gray-100 text-gray-400 rounded-2xl">
+                            <x-heroicon-o-cube class="w-16 h-16" />
                         </div>
                     @endif
                 </div>
 
                 <!-- Info Section -->
-                <div class="info-section">
-                    <div class="product-category">{{ $produk->kategori->nama ?? $produk->kategori ?? 'Tanpa Kategori' }}</div>
-                    <h1 class="product-title">{{ $produk->nama }}</h1>
+                <div class="p-8 flex flex-col justify-start">
+                    <!-- Back Button -->
+                    <a href="{{ route('produk.index') }}" class="inline-flex items-center gap-1.5 border border-gray-200 text-slate-400 hover:text-dark hover:bg-brand hover:border-transparent font-semibold text-xs px-3.5 py-1.5 rounded-full transition-all duration-300 no-underline w-fit mb-4 hover:-translate-x-0.5 shadow-sm border-solid cursor-pointer">
+                        <x-heroicon-o-arrow-left class="w-3.5 h-3.5" />
+                        <span>Kembali ke Produk</span>
+                    </a>
+
+                    <!-- Category Badge -->
+                    <div class="bg-gradient-brand text-dark text-[10px] font-extrabold px-3.5 py-1.5 rounded-full tracking-wider uppercase w-fit mb-3.5 shadow-brand-sm border border-brand-dark/10 flex items-center gap-1.5">
+                        <x-heroicon-o-tag class="w-3.5 h-3.5 text-brand-dark" />
+                        <span>{{ $produk->kategori->nama ?? $produk->kategori ?? 'Tanpa Kategori' }}</span>
+                    </div>
+
+                    <!-- Title -->
+                    <h1 class="font-display font-extrabold text-3xl text-gray-800 mb-4 leading-tight">{{ $produk->nama }}</h1>
                     
-                    <div class="product-price" style="margin-bottom: 2rem;">
+                    <!-- Price -->
+                    <div class="mb-5 font-display">
                         @if($produk->harga_diskon && $produk->harga_diskon > 0)
-                            <div style="display: flex; flex-direction: column; gap: 5px;">
-                                <div style="display: flex; align-items: center; gap: 15px;">
-                                    <span style="color: #ef4444;">Rp {{ number_format($produk->harga_diskon, 0, ',', '.') }}</span>
-                                    <span class="badge" style="background: #ef4444; color: white; font-size: 0.9rem; padding: 5px 10px; border-radius: 20px; font-weight: 600;">
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-3xl font-black text-danger">Rp {{ number_format($produk->harga_diskon, 0, ',', '.') }}</span>
+                                    <span class="bg-danger text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm">
                                         Hemat Rp {{ number_format($produk->harga - $produk->harga_diskon, 0, ',', '.') }}
                                     </span>
                                 </div>
-                                <del style="color: #9ca3af; font-size: 1.2rem;">
+                                <del class="text-slate-400 text-lg">
                                     Rp {{ number_format($produk->harga, 0, ',', '.') }}
                                 </del>
                             </div>
                         @else
-                            Rp {{ number_format($produk->harga, 0, ',', '.') }}
+                            <span class="text-3xl font-black text-brand-dark">Rp {{ number_format($produk->harga, 0, ',', '.') }}</span>
                         @endif
                     </div>
                     
                     <!-- Stock Info -->
-                    <div class="stock-info">
-                        <div class="stock-label">Ketersediaan:</div>
+                    <div class="mb-5 p-3.5 bg-amber-50/30 rounded-xl border-l-4 border-brand flex items-center gap-2.5 flex-wrap text-sm text-slate-600 border-solid">
+                        <span class="text-slate-400 font-semibold text-xs uppercase tracking-wider">Ketersediaan:</span>
                         @if($produk->stok > 10)
-                            <span class="stock-badge stock-available">
-                                <i class="fas fa-check-circle"></i> Stok Tersedia ({{ $produk->stok }})
+                            <span class="inline-flex items-center gap-1 bg-green-50 text-green-700 border border-green-200/60 px-2.5 py-0.5 rounded-full font-bold text-xs border-solid">
+                                <x-heroicon-o-check-circle class="w-3.5 h-3.5 text-green-500" />
+                                <span>Stok Tersedia ({{ $produk->stok }})</span>
                             </span>
                         @elseif($produk->stok > 0)
-                            <span class="stock-badge stock-limited">
-                                <i class="fas fa-exclamation-triangle"></i> Stok Terbatas ({{ $produk->stok }})
+                            <span class="inline-flex items-center gap-1 bg-yellow-50 text-yellow-755 border border-yellow-250/60 px-2.5 py-0.5 rounded-full font-bold text-xs border-solid">
+                                <x-heroicon-o-exclamation-triangle class="w-3.5 h-3.5 text-yellow-600" />
+                                <span>Stok Terbatas ({{ $produk->stok }})</span>
                             </span>
                         @else
-                            <span class="stock-badge stock-out">
-                                <i class="fas fa-times-circle"></i> Stok Habis
+                            <span class="inline-flex items-center gap-1 bg-red-50 text-red-750 border border-red-200/60 px-2.5 py-0.5 rounded-full font-bold text-xs border-solid">
+                                <x-heroicon-o-x-circle class="w-3.5 h-3.5 text-red-500" />
+                                <span>Stok Habis</span>
                             </span>
                         @endif
                     </div>
                     
                     <!-- Description -->
-                    <div class="description-section">
-                        <h5 class="description-title">Deskripsi Produk</h5>
-                        <p class="description-text">{{ $produk->deskripsi }}</p>
+                    <div class="mb-6 border-t border-dashed border-gray-200 pt-5">
+                        <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Deskripsi Produk</h5>
+                        <p class="text-sm text-slate-500 leading-relaxed font-sans">{{ $produk->deskripsi }}</p>
                     </div>
                     
                     <!-- Form Section -->
-                    <div class="form-section">
+                    <div>
                         @auth
                             @if($produk->stok > 0)
-                                <form action="{{ route('keranjang.store') }}" method="POST">
+                                <form action="{{ route('keranjang.store') }}" method="POST" class="bg-slate-50/40 border border-gray-100 rounded-2xl p-5 m-0">
                                     @csrf
                                     <input type="hidden" name="produk_id" value="{{ $produk->id }}">
                                     
-                                    <label class="form-label">Jumlah</label>
-                                    <input type="number" name="jumlah" class="quantity-input" 
-                                        value="1" min="1" max="{{ $produk->stok }}" required>
+                                    <label class="block font-semibold text-slate-400 text-[10px] uppercase tracking-wider mb-2">Jumlah</label>
+                                    <input 
+                                        type="number" 
+                                        name="jumlah" 
+                                        class="w-full max-w-[120px] px-4 py-2 border border-gray-200 rounded-xl outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all duration-300 text-sm text-center bg-white text-dark" 
+                                        value="1" 
+                                        min="1" 
+                                        max="{{ $produk->stok }}" 
+                                        required
+                                    >
                                     
-                                    <div class="d-flex gap-2 mt-3 flex-column flex-sm-row">
-                                        <button type="submit" class="cart-button w-100">
-                                            <i class="fas fa-shopping-cart"></i> Tambah ke Keranjang
+                                    <div class="flex flex-col sm:flex-row gap-3 mt-4">
+                                        <button type="submit" class="w-full flex items-center justify-center gap-2 bg-gradient-brand text-dark hover:bg-brand-dark font-bold py-3.5 px-6 rounded-full shadow-brand-sm hover:shadow-brand transition-all duration-300 border-0 cursor-pointer text-sm">
+                                            <x-heroicon-o-shopping-cart class="w-4 h-4" />
+                                            <span>Tambah ke Keranjang</span>
                                         </button>
-                                        <button type="submit" formaction="{{ route('beli-langsung') }}" class="cart-button w-100" style="background-color: #10b981; border-color: #10b981;">
-                                            <i class="fas fa-bolt"></i> Beli Langsung
+                                        <button type="submit" formaction="{{ route('beli-langsung') }}" class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-655 hover:from-emerald-450 hover:to-teal-500 text-white font-bold py-3.5 px-6 rounded-full shadow-emerald-500/20 shadow-lg hover:shadow-emerald-500/35 hover:-translate-y-0.5 transition-all duration-300 border-0 cursor-pointer text-sm">
+                                            <x-heroicon-o-bolt class="w-4 h-4" />
+                                            <span>Beli Langsung</span>
                                         </button>
                                     </div>
                                 </form>
                             @else
-                                <div class="alert-custom alert-danger-custom">
+                                <div class="bg-red-50/50 border border-red-100 rounded-2xl p-5 text-red-800 font-semibold text-sm">
                                     <strong>Maaf, produk ini sedang habis.</strong>
                                 </div>
                             @endif
                         @else
-                            <div class="alert-custom alert-info-custom">
-                                <p class="mb-2">Silakan login untuk membeli produk ini</p>
-                                <a href="{{ route('login') }}" class="cart-button">
+                            <div class="bg-blue-50/50 border-l-4 border-info border-blue-200/50 rounded-2xl p-5 text-blue-800 text-sm">
+                                <p class="mb-3 font-semibold">Silakan login untuk membeli produk ini</p>
+                                <a href="{{ route('login') }}" class="inline-flex items-center justify-center bg-gradient-brand text-dark hover:bg-brand-dark font-bold py-2.5 px-6 rounded-full shadow-brand-sm hover:shadow-brand transition-all duration-300 border-0 cursor-pointer text-sm no-underline">
                                     Login Sekarang
                                 </a>
                             </div>
                         @endauth
                     </div>
-                    
-                    <a href="{{ route('produk.index') }}" class="back-button">
-                        ← Kembali ke Produk
-                    </a>
                 </div>
             </div>
         </div>
         
         <!-- Related Products Section -->
-        <div class="related-products-section">
-            <h3 class="section-title">Produk Terkait <i class="fas fa-palette"></i></h3>
-            <div class="row g-4">
-                @forelse($produkTerkait as $item)
-                    <div class="col-lg-3 col-md-4 col-sm-6">
-                        <div class="related-product-card h-100">
-                            <div class="related-product-image-wrapper">
-                                @php 
-                                    $pathBunglon = 'images/produk/' . $item->gambar;
-                                    $pathOlif = 'uploads/produk/' . $item->gambar; 
-                                @endphp
-                                @if($item->gambar && file_exists(public_path($pathBunglon)))
-                                    <img src="{{ asset($pathBunglon) }}"
-                                         class="related-product-image" alt="{{ $item->nama }}"
-                                         width="300" height="280"
-                                         loading="lazy" decoding="async">
-                                @elseif($item->gambar && file_exists(public_path($pathOlif)))
-                                    <img src="{{ asset($pathOlif) }}"
-                                         class="related-product-image" alt="{{ $item->nama }}"
-                                         width="300" height="280"
-                                         loading="lazy" decoding="async">
-                                @else
-                                    <div class="related-product-placeholder">
-                                        <span class="fs-1"><i class="fas fa-box"></i></span>
-                                    </div>
-                                @endif
-                                
-                                @if($item->harga_diskon && $item->harga_diskon < $item->harga)
-                                    <span class="badge position-absolute" style="background: #ef4444; color: white; top: 10px; left: 10px; z-index: 5; padding: 5px 10px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                                        Promo
-                                    </span>
-                                @endif
-                            </div>
-                            <div class="related-product-info">
-                                <h5 class="related-product-name">{{ $item->nama }}</h5>
-                                <div class="related-product-price">
-                                    @if($item->harga_diskon && $item->harga_diskon > 0)
-                                        <span style="color: #ef4444;">Rp {{ number_format($item->harga_diskon, 0, ',', '.') }}</span><br>
-                                        <small style="text-decoration: line-through; color: #9ca3af;">Rp {{ number_format($item->harga, 0, ',', '.') }}</small>
-                                    @else
-                                        <span>Rp {{ number_format($item->harga, 0, ',', '.') }}</span>
-                                    @endif
-                                </div>
-                                <a href="{{ route('produk.show', $item->id) }}" 
-                                   class="related-product-button">
-                                    Lihat Detail
-                                </a>
-                            </div>
-                        </div>
+        <div class="mt-12">
+            <h3 class="font-display font-extrabold text-xl text-gray-800 mb-6 border-l-4 border-brand pl-3 border-solid flex items-center gap-2">
+                <span>Produk Terkait</span>
+                <x-heroicon-o-sparkles class="w-5 h-5 text-brand" />
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                @forelse($produkTerkait as $index => $item)
+                    <div>
+                        @include('partials.product-card', ['item' => $item, 'index' => $index])
                     </div>
                 @empty
-                    <div class="col-12">
-                        <p class="text-center text-muted fs-5">Tidak ada produk terkait.</p>
+                    <div class="col-span-full">
+                        <p class="text-center text-slate-450 text-base">Tidak ada produk terkait.</p>
                     </div>
                 @endforelse
             </div>
         </div>
     </div>
+
+    <!-- Zoom Overlay -->
+    @if($imgSrc)
+        <div 
+            x-show="zoomed" 
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95"
+            x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
+            @click="zoomed = false"
+            @keydown.escape.window="zoomed = false"
+            class="fixed inset-0 bg-black/90 z-[100000] flex items-center justify-center cursor-zoom-out p-8"
+            style="display: none;"
+        >
+            <button @click="zoomed = false" class="fixed top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white text-lg flex items-center justify-center border-0 cursor-pointer font-sans transition-colors duration-200">✕</button>
+            <img src="{{ $imgSrc }}" class="max-w-[92%] max-h-[90vh] object-contain rounded-2xl shadow-2xl animate-[pdZoomIn_0.3s_ease]">
+        </div>
+    @endif
 </div>
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    var img = document.querySelector('.product-image');
-    var section = document.querySelector('.image-section');
-    if (!img) return;
-
-    var ov = document.createElement('div');
-    ov.className = 'pd-zoom-overlay';
-    ov.innerHTML = '<button class="pd-zoom-close">✕</button><img src="" alt="Zoom">';
-    document.body.appendChild(ov);
-
-    section.addEventListener('click', function(e) {
-        if (e.target === img) {
-            ov.querySelector('img').src = img.src;
-            ov.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-    });
-
-    ov.addEventListener('click', function(e) {
-        if (e.target === ov || e.target.classList.contains('pd-zoom-close')) {
-            ov.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    });
-
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && ov.classList.contains('active')) {
-            ov.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    });
-});
-</script>
-@endpush
 @endsection
