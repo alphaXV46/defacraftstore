@@ -32,7 +32,7 @@
         }
     @endphp
 
-    <!-- Vite Assets (Core/Critical) includes Bootstrap & FontAwesome -->
+    <!-- Vite Assets (Tailwind CSS + Alpine.js + Livewire) -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
 

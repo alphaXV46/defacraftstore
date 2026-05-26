@@ -405,7 +405,7 @@
 
 <!-- Floating Chat Trigger Button -->
 <button id="chatbotTrigger" class="chatbot-trigger" aria-label="Tanya Customer Service">
-    <i class="fas fa-comments"></i>
+    <x-heroicon-o-chat-bubble-left-right class="w-7 h-7" />
 </button>
 
 <!-- Chat Window -->
@@ -414,7 +414,7 @@
     <div class="chatbot-header">
         <div class="chatbot-profile">
             <div class="chatbot-avatar">
-                <i class="fas fa-robot"></i>
+                <x-heroicon-o-cpu-chip class="w-6 h-6 text-white" />
             </div>
             <div class="chatbot-info">
                 <h5>Defa Craft Assistant</h5>
@@ -425,7 +425,7 @@
             </div>
         </div>
         <button id="chatbotClose" class="chatbot-close-btn" aria-label="Tutup Chat">
-            <i class="fas fa-times"></i>
+            <x-heroicon-o-x-mark class="w-5 h-5" />
         </button>
     </div>
 
@@ -433,7 +433,7 @@
     <div id="chatbotMessages" class="chatbot-messages">
         <!-- Bot Welcome Message -->
         <div class="message-bubble bot">
-            Halo! Selamat datang di <strong>DefaCraftStore</strong>! <i class="fas fa-shapes"></i> <i class="fas fa-star"></i>
+            Halo! Selamat datang di <strong>DefaCraftStore</strong>! 🧩 ⭐
             <br><br>
             Saya adalah <strong>Defa Craft Assistant</strong>, asisten AI yang siap membantu menjawab pertanyaan Anda seputar Dunia Blind Box & Figure Impianmu, seri Bunny, Nanci, Hirono, Action Figure favorit, metode pengiriman, hingga cara memesan.
             <br><br>
@@ -444,17 +444,17 @@
 
     <!-- Quick Suggestions -->
     <div class="chatbot-suggestions">
-        <button class="suggestion-pill" data-question="Bagaimana cara memesan produk di DefaCraftStore?">
-            <i class="fas fa-shopping-bag" style="margin-right: 5px;"></i> Cara Pesan
+        <button class="suggestion-pill flex items-center gap-1" data-question="Bagaimana cara memesan produk di DefaCraftStore?">
+            <x-heroicon-o-shopping-bag class="w-4 h-4" /> Cara Pesan
         </button>
-        <button class="suggestion-pill" data-question="Apa saja seri Blind Box yang tersedia di sini?">
-            <i class="fas fa-gift" style="margin-right: 5px;"></i> Seri Blind Box
+        <button class="suggestion-pill flex items-center gap-1" data-question="Apa saja seri Blind Box yang tersedia di sini?">
+            <x-heroicon-o-gift class="w-4 h-4" /> Seri Blind Box
         </button>
-        <button class="suggestion-pill" data-question="Apakah semua Action Figure yang dijual di sini 100% original?">
-            <i class="fas fa-bolt" style="margin-right: 5px;"></i> Action Figure
+        <button class="suggestion-pill flex items-center gap-1" data-question="Apakah semua Action Figure yang dijual di sini 100% original?">
+            <x-heroicon-o-bolt class="w-4 h-4" /> Action Figure
         </button>
-        <button class="suggestion-pill" data-question="Bagaimana cara menghitung ongkos kirim dan pengirimannya?">
-            <i class="fas fa-box" style="margin-right: 5px;"></i> Info Ongkir
+        <button class="suggestion-pill flex items-center gap-1" data-question="Bagaimana cara menghitung ongkos kirim dan pengirimannya?">
+            <x-heroicon-o-truck class="w-4 h-4" /> Info Ongkir
         </button>
     </div>
 
@@ -464,7 +464,7 @@
             <input type="text" id="chatbotInput" class="chatbot-input" placeholder="Tulis pesan di sini..." autocomplete="off">
         </div>
         <button id="chatbotSend" class="chatbot-send-btn" aria-label="Kirim Pesan">
-            <i class="fas fa-paper-plane"></i>
+            <x-heroicon-o-paper-airplane class="w-4.5 h-4.5" />
         </button>
     </div>
 </div>
