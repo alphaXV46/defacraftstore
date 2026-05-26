@@ -73,25 +73,25 @@
 
         {{-- Quick Actions --}}
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-            <a href="{{ route('transaksi.riwayat') }}" class="flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-slate-100 shadow-soft-sm hover:border-amber-200 hover:shadow-md hover:-translate-y-0.5 transition duration-300 text-slate-700 hover:text-slate-800 group">
+            <a href="{{ route('transaksi.riwayat') }}" wire:navigate class="flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-slate-100 shadow-soft-sm hover:border-amber-200 hover:shadow-md hover:-translate-y-0.5 transition duration-300 text-slate-700 hover:text-slate-800 group">
                 <span class="text-2xl mb-1 text-slate-400 group-hover:text-amber-500 transition duration-300">
                     <x-heroicon-o-cube class="w-7 h-7" />
                 </span>
                 <span class="text-xs font-bold text-slate-600 mt-1">Pesanan</span>
             </a>
-            <a href="{{ route('wishlist.index') }}" class="flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-slate-100 shadow-soft-sm hover:border-amber-200 hover:shadow-md hover:-translate-y-0.5 transition duration-300 text-slate-700 hover:text-slate-800 group">
+            <a href="{{ route('wishlist.index') }}" wire:navigate class="flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-slate-100 shadow-soft-sm hover:border-amber-200 hover:shadow-md hover:-translate-y-0.5 transition duration-300 text-slate-700 hover:text-slate-800 group">
                 <span class="text-2xl mb-1 text-slate-400 group-hover:text-amber-500 transition duration-300">
                     <x-heroicon-o-heart class="w-7 h-7" />
                 </span>
                 <span class="text-xs font-bold text-slate-600 mt-1">Wishlist</span>
             </a>
-            <a href="{{ route('keranjang.index') }}" class="flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-slate-100 shadow-soft-sm hover:border-amber-200 hover:shadow-md hover:-translate-y-0.5 transition duration-300 text-slate-700 hover:text-slate-800 group">
+            <a href="{{ route('keranjang.index') }}" wire:navigate class="flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-slate-100 shadow-soft-sm hover:border-amber-200 hover:shadow-md hover:-translate-y-0.5 transition duration-300 text-slate-700 hover:text-slate-800 group">
                 <span class="text-2xl mb-1 text-slate-400 group-hover:text-amber-500 transition duration-300">
                     <x-heroicon-o-shopping-cart class="w-7 h-7" />
                 </span>
                 <span class="text-xs font-bold text-slate-600 mt-1">Keranjang</span>
             </a>
-            <a href="{{ route('produk.index') }}" class="flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-slate-100 shadow-soft-sm hover:border-amber-200 hover:shadow-md hover:-translate-y-0.5 transition duration-300 text-slate-700 hover:text-slate-800 group">
+            <a href="{{ route('produk.index') }}" wire:navigate class="flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-slate-100 shadow-soft-sm hover:border-amber-200 hover:shadow-md hover:-translate-y-0.5 transition duration-300 text-slate-700 hover:text-slate-800 group">
                 <span class="text-2xl mb-1 text-slate-400 group-hover:text-amber-500 transition duration-300">
                     <x-heroicon-o-shopping-bag class="w-7 h-7" />
                 </span>
@@ -241,7 +241,7 @@
         <div class="mt-12">
             <div class="font-display font-extrabold text-base text-slate-800 flex items-center justify-between mb-4">
                 <span>Pesanan Terakhir</span>
-                <a href="{{ route('transaksi.riwayat') }}" class="text-xs font-semibold text-amber-500 hover:text-amber-600 transition">Lihat Semua →</a>
+                <a href="{{ route('transaksi.riwayat') }}" wire:navigate class="text-slate-400 hover:text-amber-500 hover:text-amber-600 transition text-xs font-semibold">Lihat Semua →</a>
             </div>
             
             @if($recentOrders->isEmpty())
@@ -265,7 +265,7 @@
                             case 'expired': $bgClass = 'bg-rose-50 text-rose-700 border border-rose-100'; break;
                         }
                     @endphp
-                    <a href="{{ route('transaksi.show', $order->id) }}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-white border border-slate-100 rounded-2xl shadow-soft-sm hover:shadow-soft-md hover:border-amber-200 transition duration-300 group">
+                    <a href="{{ route('transaksi.show', $order->id) }}" wire:navigate class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-white border border-slate-100 rounded-2xl shadow-soft-sm hover:shadow-soft-md hover:border-amber-200 transition duration-300 group">
                         <div class="flex items-center gap-3">
                             @if($firstDetail && $firstDetail->produk && $firstDetail->produk->gambar && file_exists(public_path('images/produk/' . $firstDetail->produk->gambar)))
                                 <img src="{{ asset('images/produk/' . $firstDetail->produk->gambar) }}" class="w-12 h-12 rounded-xl object-cover border border-slate-100 flex-shrink-0" alt="">
@@ -346,7 +346,7 @@
 @endsection
 
 @push('scripts')
-<script>
+<script data-navigate-once>
 function pfGo(tab, btn) {
     document.querySelectorAll('.pf-form-card').forEach(c => {
         c.classList.add('hidden');
@@ -373,14 +373,20 @@ document.getElementById('pfDelModal')?.addEventListener('click', function(e) {
 });
 
 @if($errors->updatePassword->any())
-document.addEventListener('DOMContentLoaded', function() { 
-    pfGo('password', document.querySelectorAll('.pf-tab')[1]); 
+document.addEventListener('livewire:navigated', function() { 
+    const tabs = document.querySelectorAll('.pf-tab');
+    if (tabs.length > 1) {
+        pfGo('password', tabs[1]); 
+    }
 });
 @endif
 
 @if($errors->userDeletion->any())
-document.addEventListener('DOMContentLoaded', function() {
-    pfGo('danger', document.querySelectorAll('.pf-tab')[2]);
+document.addEventListener('livewire:navigated', function() {
+    const tabs = document.querySelectorAll('.pf-tab');
+    if (tabs.length > 2) {
+        pfGo('danger', tabs[2]);
+    }
     const modal = document.getElementById('pfDelModal');
     if (modal) {
         modal.classList.remove('hidden');

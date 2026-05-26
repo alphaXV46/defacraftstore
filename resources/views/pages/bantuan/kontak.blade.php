@@ -62,8 +62,10 @@
 </div>
 @push('scripts')
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
+<script data-navigate-once>
+    document.addEventListener('livewire:navigated', function() {
+        const mapEl = document.getElementById('contactMap');
+        if (!mapEl) return;
         const STORE_LATLNG = [-6.5971, 106.8060];
         const map = L.map('contactMap').setView(STORE_LATLNG, 19);
         

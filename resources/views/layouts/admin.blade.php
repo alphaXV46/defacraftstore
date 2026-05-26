@@ -75,7 +75,7 @@
 
 
     <!-- Global Scripts -->
-    <script>
+    <script data-navigate-once>
         // Toast Notification Bridge to Alpine.js
         function showToast(message, type = 'success') {
             window.dispatchEvent(new CustomEvent('toast', {

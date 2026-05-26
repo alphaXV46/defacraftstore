@@ -18,7 +18,7 @@
             </div>
             <h3 class="font-display font-extrabold text-xl text-gray-800 mb-2">Keranjang Belanjamu Kosong</h3>
             <p class="text-slate-450 mb-8 max-w-md">Belum ada item unik yang kamu pilih. Yuk, telusuri koleksi terbaik kami dan temukan kejutan serumu!</p>
-            <a href="{{ route('produk.index') }}" class="inline-flex items-center justify-center bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-3.5 px-8 rounded-full shadow-soft-md hover:shadow-soft-lg hover:-translate-y-0.5 transition-all duration-300 no-underline text-sm">
+            <a href="{{ route('produk.index') }}" wire:navigate class="inline-flex items-center justify-center bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-3.5 px-8 rounded-full shadow-soft-md hover:shadow-soft-lg hover:-translate-y-0.5 transition-all duration-300 no-underline text-sm">
                 Mulai Belanja
             </a>
         </div>
@@ -77,7 +77,7 @@
                                     <!-- Details -->
                                     <div class="flex-grow min-w-0">
                                         <h3 class="font-display font-bold text-base text-gray-800 hover:text-indigo-600 transition-colors duration-250 truncate">
-                                            <a href="{{ route('produk.show', $item->produk_id) }}" class="no-underline text-inherit">{{ $item->produk->nama }}</a>
+                                            <a href="{{ route('produk.show', $item->produk_id) }}" wire:navigate class="no-underline text-inherit">{{ $item->produk->nama }}</a>
                                         </h3>
                                         <div class="flex flex-wrap items-center gap-2 mt-1">
                                             <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-650 border border-slate-200/50">
@@ -157,11 +157,11 @@
 
                 <!-- Navigation Action Buttons -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <a href="{{ route('produk.index') }}" class="inline-flex items-center gap-2 border border-gray-300 hover:bg-slate-50 text-slate-600 font-semibold py-3 px-6 rounded-full transition-all duration-250 no-underline text-sm shadow-soft-sm">
+                    <a href="{{ route('produk.index') }}" wire:navigate class="inline-flex items-center gap-2 border border-gray-300 hover:bg-slate-50 text-slate-600 font-semibold py-3 px-6 rounded-full transition-all duration-250 no-underline text-sm shadow-soft-sm">
                         <x-heroicon-o-arrow-left class="w-4 h-4" />
                         <span>Lanjut Belanja</span>
                     </a>
-                    <a href="{{ route('wishlist.index') }}" class="inline-flex items-center gap-2 border border-indigo-200 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-600 font-semibold py-3 px-6 rounded-full transition-all duration-250 no-underline text-sm shadow-soft-sm">
+                    <a href="{{ route('wishlist.index') }}" wire:navigate class="inline-flex items-center gap-2 border border-indigo-200 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-600 font-semibold py-3 px-6 rounded-full transition-all duration-250 no-underline text-sm shadow-soft-sm">
                         <x-heroicon-o-heart class="w-4 h-4 text-indigo-500" />
                         <span>Lihat Wishlist</span>
                     </a>
@@ -191,7 +191,7 @@
 
                     <div class="w-full">
                         @if($checkedCount > 0)
-                            <a href="{{ route('transaksi.checkout') }}" class="w-full inline-flex items-center justify-center bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-4 rounded-full shadow-soft-md hover:shadow-soft-lg hover:-translate-y-0.5 transition-all duration-300 no-underline text-sm">
+                            <a href="{{ route('transaksi.checkout') }}" wire:navigate class="w-full inline-flex items-center justify-center bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-4 rounded-full shadow-soft-md hover:shadow-soft-lg hover:-translate-y-0.5 transition-all duration-300 no-underline text-sm">
                                 Checkout ({{ $checkedCount }} Produk)
                             </a>
                         @else

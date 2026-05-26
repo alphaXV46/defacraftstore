@@ -38,7 +38,7 @@
                 <!-- Info Section -->
                 <div class="p-8 flex flex-col justify-start">
                     <!-- Back Button -->
-                    <a href="{{ route('produk.index') }}" class="inline-flex items-center gap-1.5 border border-gray-200 text-slate-400 hover:text-dark hover:bg-brand hover:border-transparent font-semibold text-xs px-3.5 py-1.5 rounded-full transition-all duration-300 no-underline w-fit mb-4 hover:-translate-x-0.5 shadow-sm border-solid cursor-pointer">
+                    <a href="{{ route('produk.index') }}" wire:navigate class="inline-flex items-center gap-1.5 border border-gray-200 text-slate-400 hover:text-dark hover:bg-brand hover:border-transparent font-semibold text-xs px-3.5 py-1.5 rounded-full transition-all duration-300 no-underline w-fit mb-4 hover:-translate-y-0.5 shadow-sm border-solid cursor-pointer">
                         <x-heroicon-o-arrow-left class="w-3.5 h-3.5" />
                         <span>Kembali ke Produk</span>
                     </a>
@@ -136,7 +136,7 @@
                         @else
                             <div class="bg-blue-50/50 border-l-4 border-info border-blue-200/50 rounded-2xl p-5 text-blue-800 text-sm">
                                 <p class="mb-3 font-semibold">Silakan login untuk membeli produk ini</p>
-                                <a href="{{ route('login') }}" class="inline-flex items-center justify-center bg-gradient-brand text-dark hover:bg-brand-dark font-bold py-2.5 px-6 rounded-full shadow-brand-sm hover:shadow-brand transition-all duration-300 border-0 cursor-pointer text-sm no-underline">
+                                <a href="{{ route('login') }}" wire:navigate class="inline-flex items-center justify-center bg-gradient-brand text-dark hover:bg-brand-dark font-bold py-2.5 px-6 rounded-full shadow-brand-sm hover:shadow-brand transition-all duration-300 border-0 cursor-pointer text-sm no-underline">
                                     Login Sekarang
                                 </a>
                             </div>

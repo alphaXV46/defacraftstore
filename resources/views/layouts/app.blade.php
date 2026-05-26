@@ -77,7 +77,7 @@
     @include('partials.chatbot')
 
     <!-- Global Scripts -->
-    <script>
+    <script data-navigate-once>
         // Toggle Wishlist (Global Function) - DIPERBARUI
         function toggleWishlist(produkId, buttonElement) {
             // Cek apakah user guest
@@ -122,6 +122,11 @@
                         span.innerHTML = originalHtml; // Kembalikan ke sebelumnya
                         showToast(data.message || 'Status tak terduga.', 'warning');
                     }
+
+                    // Sinkronisasi badge wishlist di header secara real-time
+                    if (typeof Livewire !== 'undefined') {
+                        Livewire.dispatch('wishlist-updated');
+                    }
                 })
                 .catch(error => {
                     console.error('Error toggling wishlist:', error);
@@ -144,6 +149,51 @@
                     message: message
                 }
             }));
+        }
+
+        // Tambah ke Keranjang via AJAX (Global Function)
+        function addToCart(produkId, buttonElement) {
+            @auth
+                const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+                // Disable tombol & tampilkan loading
+                buttonElement.disabled = true;
+                const originalContent = buttonElement.innerHTML;
+                buttonElement.innerHTML = '<svg class="animate-spin w-4 h-4 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg>';
+
+                fetch('{{ route('keranjang.store') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    body: JSON.stringify({ produk_id: produkId, jumlah: 1 })
+                })
+                .then(response => {
+                    if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+                    return response.json();
+                })
+                .then(data => {
+                    showToast(data.message || 'Produk ditambahkan ke keranjang!', 'success');
+                    // Update badge keranjang di header secara real-time
+                    if (typeof Livewire !== 'undefined') {
+                        Livewire.dispatch('cart-updated');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error adding to cart:', error);
+                    showToast('Gagal menambahkan ke keranjang. Silakan coba lagi.', 'danger');
+                })
+                .finally(() => {
+                    // Kembalikan tombol ke kondisi semula
+                    buttonElement.disabled = false;
+                    buttonElement.innerHTML = originalContent;
+                });
+            @else
+                alert('Silakan login terlebih dahulu untuk menambahkan ke keranjang.');
+                window.location.href = "{{ route('login') }}";
+            @endauth
         }
     </script>
 

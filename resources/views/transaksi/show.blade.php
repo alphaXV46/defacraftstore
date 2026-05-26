@@ -33,7 +33,7 @@
                 @endif
             </p>
         </div>
-        <a href="{{ route('transaksi.riwayat') }}" class="inline-flex items-center gap-1.5 border border-gray-300 hover:bg-slate-50 text-slate-650 font-semibold py-2 px-5 rounded-full transition-colors duration-200 text-xs no-underline shadow-soft-sm">
+        <a href="{{ route('transaksi.riwayat') }}" wire:navigate class="inline-flex items-center gap-1.5 border border-gray-300 hover:bg-slate-50 text-slate-655 font-semibold py-2 px-5 rounded-full transition-colors duration-200 text-xs no-underline shadow-soft-sm">
             <x-heroicon-o-arrow-left class="w-4 h-4" />
             <span>Kembali ke Riwayat</span>
         </a>
@@ -208,7 +208,7 @@
                                         Rp {{ number_format($detail->subtotal, 0, ',', '.') }}
                                     </span>
                                     @if($transaksi->status === 'completed' && $detail->produk)
-                                        <a href="{{ route('produk.show', $detail->produk_id) }}" class="inline-flex items-center gap-1 border border-gray-300 hover:bg-slate-50 text-slate-650 font-semibold py-1.5 px-3.5 rounded-full text-[11px] no-underline shadow-soft-sm transition-colors">
+                                        <a href="{{ route('produk.show', $detail->produk_id) }}" wire:navigate class="inline-flex items-center gap-1 border border-gray-300 hover:bg-slate-50 text-slate-655 font-semibold py-1.5 px-3.5 rounded-full text-[11px] no-underline shadow-soft-sm transition-colors">
                                             <span>Beli Lagi</span>
                                         </a>
                                     @endif
@@ -356,7 +356,7 @@
                     <span>Hubungi Penjual</span>
                 </a>
 
-                <a href="{{ route('transaksi.riwayat') }}" class="w-full inline-flex items-center justify-center border border-gray-300 hover:bg-slate-50 text-slate-600 font-semibold py-3 px-6 rounded-full text-xs no-underline transition-colors">
+                <a href="{{ route('transaksi.riwayat') }}" wire:navigate class="w-full inline-flex items-center justify-center border border-gray-300 hover:bg-slate-50 text-slate-600 font-semibold py-3 px-6 rounded-full text-xs no-underline transition-colors">
                     <span>Kembali ke Riwayat</span>
                 </a>
 
@@ -396,7 +396,7 @@
 {{-- Midtrans Snap SDK (only load when needed) --}}
 @if($transaksi->status === 'pending' && $transaksi->metode_pembayaran !== 'COD' && $transaksi->snap_token)
 <script src="{{ config('services.midtrans.snap_url') }}" data-client-key="{{ config('services.midtrans.client_key') }}"></script>
-<script>
+<script data-navigate-once>
 function bayarSekarang(snapToken) {
     snap.pay(snapToken, {
         onSuccess: function(result) {
@@ -417,7 +417,7 @@ function bayarSekarang(snapToken) {
 </script>
 @endif
 
-<script>
+<script data-navigate-once>
 function copyResi(resi) {
     navigator.clipboard.writeText(resi).then(() => {
         window.dispatchEvent(new CustomEvent('toast', { detail: { type: 'success', message: 'Nomor resi berhasil disalin ke clipboard!' } }));

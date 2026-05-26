@@ -8,7 +8,7 @@
     <!-- Top Bar -->
     <div class="flex items-center justify-between mb-8 pb-5 border-b border-gray-100">
         <div class="flex items-center gap-3">
-            <a href="{{ url()->previous() }}" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 hover:bg-slate-50 text-slate-650 no-underline transition-colors duration-200">
+            <a href="{{ url()->previous() }}" wire:navigate class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 hover:bg-slate-50 text-slate-650 no-underline transition-colors duration-200">
                 <x-heroicon-o-arrow-left class="w-5 h-5" />
             </a>
             <div>
@@ -16,7 +16,7 @@
                 <p class="text-xs text-slate-450">Lihat status dan riwayat pembelian kamu</p>
             </div>
         </div>
-        <a href="{{ route('produk.index') }}" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 transition-colors duration-200" title="Mulai Belanja">
+        <a href="{{ route('produk.index') }}" wire:navigate class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 transition-colors duration-200" title="Mulai Belanja">
             <x-heroicon-o-shopping-bag class="w-5 h-5" />
         </a>
     </div>
@@ -29,7 +29,7 @@
             </div>
             <h3 class="font-display font-extrabold text-lg text-gray-800 mb-2">Belum Ada Pesanan</h3>
             <p class="text-xs text-slate-450 mb-6 leading-relaxed">Kamu belum melakukan pemesanan apa pun. Yuk mulai cari koleksi unik kami sekarang!</p>
-            <a href="{{ route('produk.index') }}" class="inline-flex items-center justify-center bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-2.5 px-6 rounded-full shadow-soft transition-all duration-300 no-underline text-xs">
+            <a href="{{ route('produk.index') }}" wire:navigate class="inline-flex items-center justify-center bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-2.5 px-6 rounded-full shadow-soft transition-all duration-300 no-underline text-xs">
                 Mulai Belanja
             </a>
         </div>
@@ -245,7 +245,7 @@
                                 </svg>
                             </a>
                             
-                            <a href="{{ route('transaksi.show', $order->id) }}" class="inline-flex items-center justify-center border border-gray-300 hover:bg-slate-100 text-slate-650 font-semibold py-2 px-4 rounded-full text-xs no-underline">
+                            <a href="{{ route('transaksi.show', $order->id) }}" wire:navigate class="inline-flex items-center justify-center border border-gray-300 hover:bg-slate-100 text-slate-650 font-semibold py-2 px-4 rounded-full text-xs no-underline">
                                 <span>Detail</span>
                             </a>
                         </div>
@@ -256,7 +256,11 @@
         </div>
 
         <!-- Pagination -->
-        <div class="mt-8 flex justify-center">
+        <div class="mt-8 flex justify-center" x-init="
+            $nextTick(() => {
+                $el.querySelectorAll('a').forEach(a => a.setAttribute('wire:navigate', ''));
+            })
+        ">
             {{ $transaksi->links() }}
         </div>
 

@@ -71,6 +71,13 @@ class KeranjangController extends Controller
             ]);
         }
         
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'status'  => 'success',
+                'message' => 'Produk berhasil ditambahkan ke keranjang!',
+            ]);
+        }
+
         return redirect()->back()->with('success', 'Produk berhasil ditambahkan ke keranjang!');
     }
     

@@ -46,31 +46,31 @@
                 </h3>
                 <ul class="flex flex-col gap-3 list-none p-0 m-0">
                     <li>
-                        <a href="{{ route('bantuan.pengembalian') }}" class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
+                        <a href="{{ route('bantuan.pengembalian') }}" wire:navigate class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
                             <span class="opacity-0 group-hover:opacity-100 transition-all duration-350 text-indigo-455">→</span>
                             <span>Kebijakan Pengembalian</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('bantuan.cara-pesan') }}" class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
+                        <a href="{{ route('bantuan.cara-pesan') }}" wire:navigate class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
                             <span class="opacity-0 group-hover:opacity-100 transition-all duration-350 text-indigo-455">→</span>
                             <span>Cara Pemesanan</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('bantuan.pengiriman') }}" class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
+                        <a href="{{ route('bantuan.pengiriman') }}" wire:navigate class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
                             <span class="opacity-0 group-hover:opacity-100 transition-all duration-350 text-indigo-455">→</span>
                             <span>Pengiriman</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('bantuan.faq') }}" class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
+                        <a href="{{ route('bantuan.faq') }}" wire:navigate class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
                             <span class="opacity-0 group-hover:opacity-100 transition-all duration-350 text-indigo-455">→</span>
                             <span>FAQ</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('bantuan.kontak') }}" class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
+                        <a href="{{ route('bantuan.kontak') }}" wire:navigate class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
                             <span class="opacity-0 group-hover:opacity-100 transition-all duration-350 text-indigo-455">→</span>
                             <span>Kontak Kami</span>
                         </a>
@@ -85,19 +85,19 @@
                 </h3>
                 <ul class="flex flex-col gap-3 list-none p-0 m-0">
                     <li>
-                        <a href="{{ route('bantuan.syarat-ketentuan') }}" class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
+                        <a href="{{ route('bantuan.syarat-ketentuan') }}" wire:navigate class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
                             <span class="opacity-0 group-hover:opacity-100 transition-all duration-350 text-indigo-455">→</span>
                             <span>Syarat & Ketentuan</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('kebijakan-privasi') }}" class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
+                        <a href="{{ route('kebijakan-privasi') }}" wire:navigate class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
                             <span class="opacity-0 group-hover:opacity-100 transition-all duration-350 text-indigo-455">→</span>
                             <span>Kebijakan Privasi</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('bantuan.pengembalian') }}" class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
+                        <a href="{{ route('bantuan.pengembalian') }}" wire:navigate class="group flex items-center gap-1.5 text-slate-300 hover:text-indigo-400 hover:translate-x-1.5 transition-all duration-300 text-sm no-underline">
                             <span class="opacity-0 group-hover:opacity-100 transition-all duration-350 text-indigo-455">→</span>
                             <span>Kebijakan Refund</span>
                         </a>
@@ -144,11 +144,11 @@
                 <p>Copyright &copy; 2025-2026 DefaCraft. All rights reserved.</p>
             </div>
             <div class="flex gap-4 flex-wrap justify-center text-xs">
-                <a href="{{ route('bantuan.syarat-ketentuan') }}" class="text-slate-400 hover:text-slate-200 no-underline transition-all">Syarat &amp; Ketentuan</a>
+                <a href="{{ route('bantuan.syarat-ketentuan') }}" wire:navigate class="text-slate-400 hover:text-slate-200 no-underline transition-all">Syarat &amp; Ketentuan</a>
                 <span class="text-slate-600">·</span>
-                <a href="{{ route('kebijakan-privasi') }}" class="text-slate-400 hover:text-slate-200 no-underline transition-all">Kebijakan Privasi</a>
+                <a href="{{ route('kebijakan-privasi') }}" wire:navigate class="text-slate-400 hover:text-slate-200 no-underline transition-all">Kebijakan Privasi</a>
                 <span class="text-slate-600">·</span>
-                <a href="{{ route('bantuan.pengembalian') }}" class="text-slate-400 hover:text-slate-200 no-underline transition-all">Kebijakan Refund</a>
+                <a href="{{ route('bantuan.pengembalian') }}" wire:navigate class="text-slate-400 hover:text-slate-200 no-underline transition-all">Kebijakan Refund</a>
             </div>
         </div>
     </div>

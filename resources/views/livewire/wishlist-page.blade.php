@@ -18,7 +18,7 @@
             </div>
             <h3 class="font-display font-extrabold text-xl text-gray-800 mb-2">Wishlist Anda Kosong</h3>
             <p class="text-slate-450 mb-8 max-w-md">Belum ada item impian yang disimpan. Cari produk lucu dan simpan di sini untuk dibeli nanti!</p>
-            <a href="{{ route('produk.index') }}" class="inline-flex items-center justify-center bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-3.5 px-8 rounded-full shadow-soft-md hover:shadow-soft-lg hover:-translate-y-0.5 transition-all duration-300 no-underline text-sm">
+            <a href="{{ route('produk.index') }}" wire:navigate class="inline-flex items-center justify-center bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-3.5 px-8 rounded-full shadow-soft-md hover:shadow-soft-lg hover:-translate-y-0.5 transition-all duration-300 no-underline text-sm">
                 Jelajahi Produk
             </a>
         </div>
@@ -69,7 +69,7 @@
                         </span>
                         
                         <h3 class="font-display font-extrabold text-sm text-gray-800 hover:text-indigo-650 transition-colors duration-200 line-clamp-2 mb-2">
-                            <a href="{{ route('produk.show', $item->produk_id) }}" class="no-underline text-inherit">{{ $item->produk->nama }}</a>
+                            <a href="{{ route('produk.show', $item->produk_id) }}" wire:navigate class="no-underline text-inherit">{{ $item->produk->nama }}</a>
                         </h3>
                         
                         <p class="text-xs text-slate-450 line-clamp-2 mb-4 flex-grow">
@@ -97,7 +97,7 @@
                                 </button>
                             @endif
                             
-                            <a href="{{ route('produk.show', $item->produk_id) }}" class="w-full inline-flex items-center justify-center gap-2 border border-gray-300 hover:bg-slate-50 text-slate-600 font-semibold py-2.5 rounded-full transition-all duration-300 no-underline text-xs shadow-soft-sm">
+                            <a href="{{ route('produk.show', $item->produk_id) }}" wire:navigate class="w-full inline-flex items-center justify-center gap-2 border border-gray-300 hover:bg-slate-50 text-slate-600 font-semibold py-2.5 rounded-full transition-all duration-300 no-underline text-xs shadow-soft-sm">
                                 <span>Lihat Detail</span>
                             </a>
                         </div>
@@ -112,7 +112,7 @@
         </div>
         
         <div class="text-center mt-12">
-            <a href="{{ route('produk.index') }}" class="inline-flex items-center gap-2 border border-gray-300 hover:bg-slate-50 text-slate-600 font-semibold py-3.5 px-8 rounded-full transition-all duration-300 no-underline text-sm shadow-soft-sm">
+            <a href="{{ route('produk.index') }}" wire:navigate class="inline-flex items-center gap-2 border border-gray-300 hover:bg-slate-50 text-slate-600 font-semibold py-3.5 px-8 rounded-full transition-all duration-300 no-underline text-sm shadow-soft-sm">
                 <span>Cari Produk Lainnya</span>
             </a>
         </div>

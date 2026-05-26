@@ -54,20 +54,20 @@
         
         <!-- Hover Overlay Buttons -->
         <div class="absolute inset-0 bg-indigo-950/80 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10">
-            <a href="{{ route('produk.show', $item->id) }}" class="w-11 h-11 bg-white hover:bg-brand hover:text-dark text-indigo-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-115 hover:rotate-[360deg] shadow-md no-underline" title="Lihat Detail">
+            <a href="{{ route('produk.show', $item->id) }}" wire:navigate class="w-11 h-11 bg-white hover:bg-brand hover:text-dark text-indigo-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-115 hover:rotate-[360deg] shadow-md no-underline" title="Lihat Detail">
                 <x-heroicon-o-eye class="w-5 h-5" />
             </a>
             @auth
-                <form action="{{ route('keranjang.store') }}" method="POST" class="m-0 flex">
-                    @csrf
-                    <input type="hidden" name="produk_id" value="{{ $item->id }}">
-                    <input type="hidden" name="jumlah" value="1">
-                    <button type="submit" class="w-11 h-11 bg-white hover:bg-brand hover:text-dark text-indigo-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-115 hover:rotate-[360deg] shadow-md border-0 cursor-pointer" title="Tambah ke Keranjang">
-                        <x-heroicon-o-shopping-cart class="w-5 h-5" />
-                    </button>
-                </form>
+                <button
+                    type="button"
+                    onclick="addToCart({{ $item->id }}, this)"
+                    class="w-11 h-11 bg-white hover:bg-brand hover:text-dark text-indigo-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-115 hover:rotate-[360deg] shadow-md border-0 cursor-pointer"
+                    title="Tambah ke Keranjang"
+                >
+                    <x-heroicon-o-shopping-cart class="w-5 h-5" />
+                </button>
             @else
-                <a href="{{ route('login') }}" class="w-11 h-11 bg-white hover:bg-brand hover:text-dark text-indigo-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-115 hover:rotate-[360deg] shadow-md no-underline" title="Login untuk Beli">
+                <a href="{{ route('login') }}" wire:navigate class="w-11 h-11 bg-white hover:bg-brand hover:text-dark text-indigo-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-115 hover:rotate-[360deg] shadow-md no-underline" title="Login untuk Beli">
                     <x-heroicon-o-shopping-cart class="w-5 h-5" />
                 </a>
             @endauth
@@ -91,7 +91,7 @@
                 <span>{{ $catName }}</span>
             </div>
             
-            <a href="{{ route('produk.show', $item->id) }}" class="no-underline block group-hover:text-brand-dark transition-colors duration-200">
+            <a href="{{ route('produk.show', $item->id) }}" wire:navigate class="no-underline block group-hover:text-brand-dark transition-colors duration-200">
                 <h3 class="font-display font-bold text-base text-gray-800 line-clamp-2 leading-tight mb-2 min-h-[40px]">{{ $item->nama }}</h3>
             </a>
             
@@ -122,15 +122,14 @@
             <!-- Add to Cart / Buy Button -->
             @auth
                 <div class="flex gap-2 w-full mt-auto">
-                    <form action="{{ route('keranjang.store') }}" method="POST" class="m-0 flex-1 flex">
-                        @csrf
-                        <input type="hidden" name="produk_id" value="{{ $item->id }}">
-                        <input type="hidden" name="jumlah" value="1">
-                        <button type="submit" class="w-full flex items-center justify-center gap-1.5 bg-gradient-brand text-dark hover:bg-brand-dark font-bold text-xs py-2.5 px-2 rounded-xl transition-all duration-300 shadow-brand-sm hover:shadow-brand border-0 cursor-pointer">
-                            <x-heroicon-o-shopping-cart class="w-4 h-4" />
-                            <span>Cart</span>
-                        </button>
-                    </form>
+                    <button
+                        type="button"
+                        onclick="addToCart({{ $item->id }}, this)"
+                        class="w-full flex items-center justify-center gap-1.5 bg-gradient-brand text-dark hover:bg-brand-dark font-bold text-xs py-2.5 px-2 rounded-xl transition-all duration-300 shadow-brand-sm hover:shadow-brand border-0 cursor-pointer"
+                    >
+                        <x-heroicon-o-shopping-cart class="w-4 h-4" />
+                        <span>Cart</span>
+                    </button>
                     <form action="{{ route('beli-langsung') }}" method="POST" class="m-0 flex-1 flex">
                         @csrf
                         <input type="hidden" name="produk_id" value="{{ $item->id }}">
@@ -142,7 +141,7 @@
                     </form>
                 </div>
             @else
-                <a href="{{ route('login') }}" class="w-full text-center py-2.5 bg-gradient-brand text-dark hover:bg-brand-dark font-bold text-xs rounded-xl shadow-brand-sm hover:shadow-brand transition-all duration-300 no-underline block hover:-translate-y-0.5">
+                <a href="{{ route('login') }}" wire:navigate class="w-full text-center py-2.5 bg-gradient-brand text-dark hover:bg-brand-dark font-bold text-xs rounded-xl shadow-brand-sm hover:shadow-brand transition-all duration-300 no-underline block hover:-translate-y-0.5">
                     Login untuk Beli
                 </a>
             @endauth

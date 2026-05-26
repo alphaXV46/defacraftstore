@@ -21,7 +21,7 @@
                     Temukan kejutan seru dari seri Bunny, Nanci, Hirono dan Action Figure karakter favoritmu untuk lengkapi ruang estetikmu.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="{{ route('produk.index') }}" class="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold px-6 py-3.5 rounded-full shadow-soft-lg hover:shadow-soft-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-300 no-underline text-sm border-0 cursor-pointer">
+                    <a href="{{ route('produk.index') }}" wire:navigate class="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold px-6 py-3.5 rounded-full shadow-soft-lg hover:shadow-soft-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-300 no-underline text-sm border-0 cursor-pointer">
                         <x-heroicon-o-shopping-bag class="w-5 h-5 text-slate-600" />
                         <span>Belanja Sekarang</span>
                     </a>
@@ -71,7 +71,7 @@
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
-            <a href="{{ route('produk.index', ['kategori' => 'Blind Box']) }}" class="text-decoration-none group block">
+            <a href="{{ route('produk.index', ['kategori' => 'Blind Box']) }}" wire:navigate class="text-decoration-none group block">
                 <div class="bg-white rounded-xl p-8 text-center border-2 border-transparent hover:border-brand shadow-soft-md hover:shadow-brand transition-all duration-300 hover:-translate-y-1.5 cursor-pointer flex flex-col items-center justify-center">
                     <div class="w-16 h-16 bg-gradient-brand rounded-xl flex items-center justify-center text-3xl mb-6 transition-transform duration-500 group-hover:rotate-[360deg] text-dark shadow-sm">
                         <x-heroicon-o-gift class="w-8 h-8" />
@@ -82,7 +82,7 @@
             </a>
         </div>
         <div>
-            <a href="{{ route('produk.index', ['kategori' => 'Action Figure']) }}" class="text-decoration-none group block">
+            <a href="{{ route('produk.index', ['kategori' => 'Action Figure']) }}" wire:navigate class="text-decoration-none group block">
                 <div class="bg-white rounded-xl p-8 text-center border-2 border-transparent hover:border-brand shadow-soft-md hover:shadow-brand transition-all duration-300 hover:-translate-y-1.5 cursor-pointer flex flex-col items-center justify-center">
                     <div class="w-16 h-16 bg-gradient-brand rounded-xl flex items-center justify-center text-3xl mb-6 transition-transform duration-500 group-hover:rotate-[360deg] text-dark shadow-sm">
                         <x-heroicon-o-bolt class="w-8 h-8" />
@@ -93,7 +93,7 @@
             </a>
         </div>
         <div>
-            <a href="{{ route('produk.index', ['kategori' => 'Boneka']) }}" class="text-decoration-none group block">
+            <a href="{{ route('produk.index', ['kategori' => 'Boneka']) }}" wire:navigate class="text-decoration-none group block">
                 <div class="bg-white rounded-xl p-8 text-center border-2 border-transparent hover:border-brand shadow-soft-md hover:shadow-brand transition-all duration-300 hover:-translate-y-1.5 cursor-pointer flex flex-col items-center justify-center">
                     <div class="w-16 h-16 bg-gradient-brand rounded-xl flex items-center justify-center text-3xl mb-6 transition-transform duration-500 group-hover:rotate-[360deg] text-dark shadow-sm">
                         <x-heroicon-o-sparkles class="w-8 h-8" />
@@ -118,17 +118,50 @@
             <p class="text-base sm:text-lg text-white/95 mb-6">Yuk Buruan, penawaran terbatas!</p>
             
             <!-- Countdown Timer -->
-            <div class="flex gap-4 justify-center">
+            <div x-data="{
+                hours: '00',
+                minutes: '00',
+                seconds: '00',
+                flashEndTime: null,
+                interval: null,
+                init() {
+                    this.flashEndTime = localStorage.getItem('flashSaleEnd');
+                    if (!this.flashEndTime) {
+                        this.flashEndTime = new Date().getTime() + 24 * 60 * 60 * 1000;
+                        localStorage.setItem('flashSaleEnd', this.flashEndTime);
+                    }
+                    this.update();
+                    this.interval = setInterval(() => this.update(), 1000);
+                },
+                update() {
+                    const now = new Date().getTime();
+                    let distance = this.flashEndTime - now;
+                    if (distance < 0) {
+                        this.flashEndTime = now + 24 * 60 * 60 * 1000;
+                        localStorage.setItem('flashSaleEnd', this.flashEndTime);
+                        distance = this.flashEndTime - now;
+                    }
+                    const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const s = Math.floor((distance % (1000 * 60)) / 1000);
+                    this.hours = h.toString().padStart(2, '0');
+                    this.minutes = m.toString().padStart(2, '0');
+                    this.seconds = s.toString().padStart(2, '0');
+                },
+                destroy() {
+                    clearInterval(this.interval);
+                }
+            }" class="flex gap-4 justify-center">
                 <div class="bg-white/20 backdrop-blur-md px-5 py-3.5 rounded-xl text-center min-w-[90px] shadow-sm">
-                    <div class="text-2xl sm:text-3xl font-black text-white leading-none font-display" id="hours">00</div>
+                    <div class="text-2xl sm:text-3xl font-black text-white leading-none font-display" x-text="hours">00</div>
                     <div class="text-[10px] text-white/90 uppercase font-bold tracking-wider mt-1">Jam</div>
                 </div>
                 <div class="bg-white/20 backdrop-blur-md px-5 py-3.5 rounded-xl text-center min-w-[90px] shadow-sm">
-                    <div class="text-2xl sm:text-3xl font-black text-white leading-none font-display" id="minutes">00</div>
+                    <div class="text-2xl sm:text-3xl font-black text-white leading-none font-display" x-text="minutes">00</div>
                     <div class="text-[10px] text-white/90 uppercase font-bold tracking-wider mt-1">Menit</div>
                 </div>
                 <div class="bg-white/20 backdrop-blur-md px-5 py-3.5 rounded-xl text-center min-w-[90px] shadow-sm">
-                    <div class="text-2xl sm:text-3xl font-black text-white leading-none font-display" id="seconds">00</div>
+                    <div class="text-2xl sm:text-3xl font-black text-white leading-none font-display" x-text="seconds">00</div>
                     <div class="text-[10px] text-white/90 uppercase font-bold tracking-wider mt-1">Detik</div>
                 </div>
             </div>
@@ -192,7 +225,7 @@
             @endforeach
         </div>
         <div class="text-center mt-12 scroll-animate" data-animation="slide-up">
-            <a href="{{ route('produk.index') }}" class="inline-flex items-center gap-2 border-2 border-brand text-brand hover:bg-brand hover:text-dark font-bold px-6 py-3 rounded-full hover:-translate-y-0.5 transition-all duration-300 no-underline text-sm border-solid cursor-pointer">
+            <a href="{{ route('produk.index') }}" wire:navigate class="inline-flex items-center gap-2 border-2 border-brand text-brand hover:bg-brand hover:text-dark font-bold px-6 py-3 rounded-full hover:-translate-y-0.5 transition-all duration-300 no-underline text-sm border-solid cursor-pointer">
                 <span>Lihat Semua Produk</span>
                 <span class="text-lg">→</span>
             </a>
@@ -267,7 +300,8 @@
 @endsection
 
 @push('scripts')
-<script>
+<script data-navigate-once>
+(function() {
     // Counter Animation
     function animateCounter(element) {
         if (!element) return;
@@ -277,9 +311,9 @@
         const duration = 2000;
         let startTimestamp = null;
         
-        const labelEl = element.parentElement ? element.parentElement.querySelector('.text-slate-550, .text-slate-500') : null;
-        const label = labelEl ? labelEl.textContent : '';
-        const suffix = label === 'Kepuasan' ? '%' : '+';
+        const labelEl = element.parentElement ? element.parentElement.querySelector('.text-slate-550, .text-slate-505, .text-slate-500') : null;
+        const label = labelEl ? labelEl.textContent.trim() : '';
+        const suffix = label.includes('Kepuasan') ? '%' : '+';
 
         const step = (timestamp) => {
             if (!startTimestamp) startTimestamp = timestamp;
@@ -298,72 +332,52 @@
         window.requestAnimationFrame(step);
     }
     
-    // Intersection Observer for counter
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const counters = entry.target.querySelectorAll('.stat-number');
-                counters.forEach(counter => animateCounter(counter));
-                observer.unobserve(entry.target);
-            }
-        });
-    });
-    const statsSection = document.querySelector('.stats-section');
-    if (statsSection) {
-        observer.observe(statsSection);
-    }
-    
-    // Countdown Timer (24 hours from now)
-    let flashEndTime = localStorage.getItem('flashSaleEnd');
-    if (!flashEndTime) {
-        flashEndTime = new Date().getTime() + 24 * 60 * 60 * 1000;
-        localStorage.setItem('flashSaleEnd', flashEndTime);
-    }
-    
-    function updateCountdown() {
-        const hoursEl = document.getElementById('hours');
-        const minutesEl = document.getElementById('minutes');
-        const secondsEl = document.getElementById('seconds');
-        
-        if (!hoursEl || !minutesEl || !secondsEl) return;
-        
-        const now = new Date().getTime();
-        let distance = flashEndTime - now;
-        
-        if (distance < 0) {
-            flashEndTime = now + 24 * 60 * 60 * 1000;
-            localStorage.setItem('flashSaleEnd', flashEndTime);
-            distance = flashEndTime - now;
+    let counterObserver = null;
+    let scrollObserver = null;
+
+    function initHome() {
+        if (counterObserver) counterObserver.disconnect();
+        if (scrollObserver) scrollObserver.disconnect();
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counters = entry.target.querySelectorAll('.stat-number');
+                        counters.forEach(counter => animateCounter(counter));
+                        counterObserver.unobserve(entry.target);
+                    }
+                });
+            });
+            counterObserver.observe(statsSection);
         }
         
-        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        // Scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1, 
+            rootMargin: '0px 0px -50px 0px' 
+        };
+        scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && entry.target) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-[50px]');
+                }
+            });
+        }, observerOptions);
         
-        hoursEl.textContent = hours.toString().padStart(2, '0');
-        minutesEl.textContent = minutes.toString().padStart(2, '0');
-        secondsEl.textContent = seconds.toString().padStart(2, '0');
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-    
-    // Scroll-triggered animations
-    const observerOptions = {
-        threshold: 0.1, 
-        rootMargin: '0px 0px -50px 0px' 
-    };
-    const scrollObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && entry.target) {
-                entry.target.classList.add('opacity-100', 'translate-y-0');
-                entry.target.classList.remove('opacity-0', 'translate-y-[50px]');
-            }
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            el.classList.add('opacity-0', 'translate-y-[50px]', 'transition-all', 'duration-700', 'ease-out');
+            scrollObserver.observe(el);
         });
-    }, observerOptions);
+    }
+
+    // Run immediately
+    initHome();
     
-    document.querySelectorAll('.scroll-animate').forEach(el => {
-        el.classList.add('opacity-0', 'translate-y-[50px]', 'transition-all', 'duration-700', 'ease-out');
-        scrollObserver.observe(el);
-    });
+    // Register listener for subsequent navigations
+    document.addEventListener('livewire:navigated', initHome);
+})();
 </script>
 @endpush

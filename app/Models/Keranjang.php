@@ -12,7 +12,12 @@ class Keranjang extends Model
         'user_id',
         'produk_id',
         'jumlah',
-        'checked' // TAMBAH INI
+        'harga',
+        'checked',
+    ];
+
+    protected $casts = [
+        'checked' => 'boolean',
     ];
 
     public function user()
@@ -22,6 +27,6 @@ class Keranjang extends Model
 
     public function produk()
     {
-        return $this->belongsTo(Produk::class);
+        return $this->belongsTo(Produk::class)->with('kategori');
     }
 }

@@ -150,11 +150,11 @@
 
         <!-- Action Buttons -->
         <div class="px-6 md:p-8 bg-slate-50/50 border-t border-gray-100 flex flex-col sm:flex-row gap-3">
-            <a href="{{ route('transaksi.riwayat') }}" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-3 px-6 rounded-full shadow-soft-sm hover:shadow-soft border-0 cursor-pointer text-sm no-underline transition-all duration-350 hover:-translate-y-0.5">
+            <a href="{{ route('transaksi.riwayat') }}" wire:navigate class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold py-3 px-6 rounded-full shadow-soft-sm hover:shadow-soft border-0 cursor-pointer text-sm no-underline transition-all duration-350 hover:-translate-y-0.5">
                 <x-heroicon-o-clock class="w-4 h-4" />
                 <span>Lihat Status Pesanan</span>
             </a>
-            <a href="{{ route('produk.index') }}" class="w-full inline-flex items-center justify-center gap-2 border border-gray-300 hover:bg-slate-50 text-slate-650 font-semibold py-3 px-6 rounded-full transition-all duration-300 no-underline text-sm shadow-soft-sm">
+            <a href="{{ route('produk.index') }}" wire:navigate class="w-full inline-flex items-center justify-center gap-2 border border-gray-300 hover:bg-slate-50 text-slate-655 font-semibold py-3 px-6 rounded-full transition-all duration-300 no-underline text-sm shadow-soft-sm">
                 <x-heroicon-o-shopping-bag class="w-4 h-4" />
                 <span>Lanjut Belanja</span>
             </a>
@@ -182,10 +182,11 @@
 @endsection
 
 @push('scripts')
-<script>
+<script data-navigate-once>
 function createConfetti() {
-    const colors  = ['#4f46e5', '#7c3aed', '#06b6d4', '#10b981', '#f59e0b', '#ef4444'];
     const confetti = document.getElementById('confetti');
+    if (!confetti) return;
+    const colors  = ['#4f46e5', '#7c3aed', '#06b6d4', '#10b981', '#f59e0b', '#ef4444'];
     const count   = 65;
 
     for (let i = 0; i < count; i++) {
@@ -216,6 +217,6 @@ function createConfetti() {
     }, 5500);
 }
 
-document.addEventListener('DOMContentLoaded', createConfetti);
+document.addEventListener('livewire:navigated', createConfetti);
 </script>
 @endpush

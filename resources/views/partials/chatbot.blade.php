@@ -469,8 +469,8 @@
     </div>
 </div>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
+<script data-navigate-once>
+    document.addEventListener('livewire:navigated', function() {
         const trigger = document.getElementById('chatbotTrigger');
         const windowEl = document.getElementById('chatbotWindow');
         const closeBtn = document.getElementById('chatbotClose');
@@ -479,6 +479,8 @@
         const messagesContainer = document.getElementById('chatbotMessages');
         const welcomeTime = document.getElementById('welcomeTime');
         const suggestions = document.querySelectorAll('.suggestion-pill');
+
+        if (!trigger || !windowEl || !closeBtn) return;
 
         // Set waktu saat ini pada welcome message
         const now = new Date();
