@@ -21,7 +21,7 @@
 | :--- | :--- |
 | **Framework** | Laravel 13 |
 | **Frontend Tooling** | Vite |
-| **Styling** | Bootstrap 5, Custom CSS |
+| **Styling** | Tailwind CSS, Alpine.js, Livewire, Custom CSS |
 | **Database** | MySQL |
 | **Maps** | Leaflet JS |
 | **API Pengiriman** | RajaOngkir (Komerce) |

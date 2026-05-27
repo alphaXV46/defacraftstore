@@ -11,7 +11,6 @@
         height: 400px;
         width: 100%;
         border-radius: 12px;
-        z-index: 1;
     }
     .destination-item {
         padding: 10px 12px;
@@ -215,7 +214,7 @@
 
                         {{-- Tombol peta --}}
                         <button type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-amber-500 text-amber-500 hover:bg-gradient-to-r hover:from-amber-500 hover:to-yellow-500 hover:text-white hover:border-transparent font-semibold shadow-soft-sm transition-all duration-300"
-                                data-bs-toggle="modal" data-bs-target="#mapModal">
+                                onclick="openMapModal()">
                             <x-heroicon-o-map class="w-5 h-5" /> Pilih Lokasi dari Peta
                         </button>
 
@@ -415,88 +414,79 @@
 
         </div>
     </div>
-</div>
+</div>{{-- MODAL PETA --}}
+<x-modal name="mapModal" maxWidth="3xl">
+    <x-slot name="title">
+        <span class="flex items-center gap-2">
+            <x-heroicon-o-map class="w-5 h-5 text-amber-500 animate-pulse" />
+            Pilih Lokasi Pengiriman
+        </span>
+    </x-slot>
 
-{{-- MODAL PETA --}}
-<div class="modal fade" id="mapModal" tabindex="-1" data-bs-backdrop="static">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content !border-0 !rounded-2xl !shadow-soft-2xl">
-            <div class="modal-header !border-b !border-slate-100 !px-6 !py-4 flex justify-between items-center">
-                <h5 class="modal-title text-slate-800 font-bold text-lg flex items-center gap-2">
-                    <x-heroicon-o-map class="w-5 h-5 text-amber-500 animate-pulse" />
-                    Pilih Lokasi Pengiriman
-                </h5>
-                <button type="button" class="text-slate-400 hover:text-slate-600 transition" data-bs-dismiss="modal">
-                    <x-heroicon-o-x-mark class="w-6 h-6" />
-                </button>
-            </div>
-            <div class="modal-body !p-6">
-                <div class="flex flex-col sm:flex-row gap-2 mb-4">
-                    <input type="text" id="mapSearch" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none transition-all placeholder:text-slate-400 text-slate-700 bg-slate-50/30 text-sm"
-                           placeholder="Cari alamat...">
-                    <div class="flex gap-2">
-                        <button class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition shadow-soft-sm" type="button" onclick="searchMapAddress()">
-                            <x-heroicon-o-magnifying-glass class="w-4 h-4" /> Cari
-                        </button>
-                        <button class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 font-semibold text-sm transition shadow-soft-sm" type="button" onclick="getMyLocation()">
-                            <x-heroicon-o-map-pin class="w-4 h-4" /> Lokasi Saya
-                        </button>
-                    </div>
-                </div>
-                
-                <div id="map"></div>
-                
-                {{-- Detail Alamat Terdeteksi (Gaya User) --}}
-                <div class="mt-4 p-4 border border-slate-100 rounded-xl bg-slate-50/50" id="detailedAddressBox" style="display:none;">
-                    <h6 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-1.5">
-                        <x-heroicon-o-map-pin class="w-4 h-4 text-amber-500" /> Detail Lokasi Terdeteksi
-                    </h6>
-                    <div class="grid grid-cols-2 gap-3 mb-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">No. Rumah / Blok</label>
-                            <input type="text" id="map_house_number" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-700 bg-white" placeholder="-">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Jalan / Gang</label>
-                            <input type="text" id="map_road" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-700 bg-white" placeholder="-">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Kelurahan / Desa</label>
-                            <input type="text" id="map_village" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-700 bg-white" placeholder="-">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">RT / RW</label>
-                            <input type="text" id="map_rtrw" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-700 bg-white" placeholder="Isi manual">
-                        </div>
-                    </div>
-                    <div class="mt-2">
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">Alamat Lengkap Preview</label>
-                        <textarea id="map_full_address_preview" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-750 bg-slate-100/50" rows="2" readonly></textarea>
-                        <span id="mapLoadingText" class="text-slate-400 text-[10px] mt-1 hidden items-center gap-1">
-                            <span class="animate-spin inline-block w-3 h-3 border-2 border-slate-400 border-t-transparent rounded-full"></span>
-                            Mencari detail alamat...
-                        </span>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer !border-t !border-slate-100 !px-6 !py-4 flex justify-end gap-3">
-                <button type="button" class="px-4 py-2 border border-slate-200 rounded-xl text-sm font-semibold text-slate-655 hover:bg-slate-50 transition" data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-amber-500 text-white font-semibold text-sm transition shadow-soft-sm" id="confirmLocationBtn"
-                        onclick="confirmLocation()" disabled>
-                    <x-heroicon-o-check-circle class="w-4 h-4" /> Gunakan Lokasi Ini
-                </button>
-            </div>
+    <div class="flex flex-col sm:flex-row gap-2 mb-4">
+        <input type="text" id="mapSearch" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none transition-all placeholder:text-slate-400 text-slate-700 bg-slate-50/30 text-sm"
+               placeholder="Cari alamat...">
+        <div class="flex gap-2">
+            <button class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition shadow-soft-sm" type="button" onclick="searchMapAddress()">
+                <x-heroicon-o-magnifying-glass class="w-4 h-4" /> Cari
+            </button>
+            <button class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 font-semibold text-sm transition shadow-soft-sm" type="button" onclick="getMyLocation()">
+                <x-heroicon-o-map-pin class="w-4 h-4" /> Lokasi Saya
+            </button>
         </div>
     </div>
-</div>
+    <div id="map" wire:ignore></div>
+    
+    {{-- Detail Alamat Terdeteksi (Gaya User) --}}
+    <div class="mt-4 p-4 border border-slate-100 rounded-xl bg-slate-50/50" id="detailedAddressBox" style="display:none;">
+        <h6 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-1.5">
+            <x-heroicon-o-map-pin class="w-4 h-4 text-amber-500" /> Detail Lokasi Terdeteksi
+        </h6>
+        <div class="grid grid-cols-2 gap-3 mb-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">No. Rumah / Blok</label>
+                <input type="text" id="map_house_number" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-700 bg-white" placeholder="-">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Jalan / Gang</label>
+                <input type="text" id="map_road" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-700 bg-white" placeholder="-">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Kelurahan / Desa</label>
+                <input type="text" id="map_village" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-700 bg-white" placeholder="-">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">RT / RW</label>
+                <input type="text" id="map_rtrw" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-700 bg-white" placeholder="Isi manual">
+            </div>
+        </div>
+        <div class="mt-2">
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Alamat Lengkap Preview</label>
+            <textarea id="map_full_address_preview" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 focus:outline-none text-xs text-slate-750 bg-slate-100/50" rows="2" readonly></textarea>
+            <span id="mapLoadingText" class="text-slate-400 text-[10px] mt-1 hidden items-center gap-1">
+                <span class="animate-spin inline-block w-3 h-3 border-2 border-slate-400 border-t-transparent rounded-full"></span>
+                Mencari detail alamat...
+            </span>
+        </div>
+    </div>
+
+    <x-slot name="footer">
+        <button type="button" class="px-4 py-2 border border-slate-200 rounded-xl text-sm font-semibold text-slate-655 hover:bg-slate-50 transition" x-on:click="$dispatch('close-modal', 'mapModal')">Batal</button>
+        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-amber-500 text-white font-semibold text-sm transition shadow-soft-sm" id="confirmLocationBtn"
+                onclick="confirmLocation()" disabled>
+            <x-heroicon-o-check-circle class="w-4 h-4" /> Gunakan Lokasi Ini
+        </button>
+    </x-slot>
+</x-modal>
 @endsection
 
 @push('scripts')
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script data-navigate-once>
-document.addEventListener('livewire:navigated', function() {
-    if (!document.getElementById('map')) return;
+(function() {
+    function initCheckout() {
+        if (!document.getElementById('map')) return;
 // ============================================
 // KONSTANTA & CONFIG
 // ============================================
@@ -568,11 +558,25 @@ window.useSavedAddress = function(id, nama, wa, alamat, destinationId, cityName)
 // ============================================
 // PETA (LEAFLET)
 // ============================================
-document.getElementById('mapModal')?.addEventListener('shown.bs.modal', function () {
+window.openMapModal = function() {
+    window.dispatchEvent(new CustomEvent('open-modal', { detail: 'mapModal' }));
+};
+
+window.addEventListener('open-modal', function (e) {
+    if (e.detail !== 'mapModal') return;
+
+    setTimeout(() => {
     const centerLatLng = selectedLatLng || STORE_LATLNG;
     const zoomLevel = selectedLatLng ? 18 : 19;
 
     if (!map) {
+        // Fix for Livewire DOM caching keeping old map instances
+        let container = document.getElementById('map');
+        if (container) {
+            container._leaflet_id = null;
+            container.innerHTML = '';
+        }
+        
         map = L.map('map').setView(centerLatLng, zoomLevel);
         
         // Define separate instances of Esri satellite tile layers to avoid shared layer instance conflicts
@@ -635,7 +639,7 @@ document.getElementById('mapModal')?.addEventListener('shown.bs.modal', function
             reverseGeocode(e.latlng.lat, e.latlng.lng);
         });
 
-        // Fix Leaflet container recalculation bug inside Bootstrap Modal
+        // Fix Leaflet container recalculation bug inside Alpine Modal
         setTimeout(() => {
             map.invalidateSize();
         }, 500);
@@ -646,6 +650,7 @@ document.getElementById('mapModal')?.addEventListener('shown.bs.modal', function
         }
         setTimeout(() => map.invalidateSize(), 300);
     }
+    }, 300);
 });
 
 function placeMarker(latlng) {
@@ -928,71 +933,27 @@ window.confirmLocation = async function() {
         c.classList.remove('border-amber-500', 'bg-amber-50/50');
     });
 
-    // Pindahkan fokus KELUAR dari modal SEBELUM modal ditutup untuk mencegah bug aria-hidden
     if (inputAlamat) {
         inputAlamat.focus();
-    } else {
-        document.querySelector('[data-bs-target="#mapModal"]')?.focus();
     }
 
-    // Menutup modal
-    const modalEl = document.getElementById('mapModal');
-    if (modalEl) {
-        let bs = window.bootstrap;
-        if (!bs && typeof bootstrap !== 'undefined') {
-            bs = bootstrap;
-        }
+    // Close the Alpine modal
+    window.dispatchEvent(new CustomEvent('close-modal', { detail: 'mapModal' }));
 
-        // Daftarkan event listener yang dipicu setelah modal benar-benar selesai menutup (bersih dari animasi)
-        const onModalHidden = async () => {
-            modalEl.removeEventListener('hidden.bs.modal', onModalHidden);
-            
-            // Hapus sisa-sisa kelas dan backdrop secara fisik untuk keamanan ganda
-            document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
-            document.body.classList.remove('modal-open');
-            document.body.style.overflow = '';
-            document.body.style.paddingRight = '';
+    // Run synchronization logic
+    if (subdistrict || cityName) {
+        Swal.fire({
+            title: 'Mensinkronkan...',
+            text: 'Mencari kecamatan terdekat di sistem ongkir',
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading()
+        });
 
-            if (subdistrict || cityName) {
-                Swal.fire({
-                    title: 'Mensinkronkan...',
-                    text: 'Mencari kecamatan terdekat di sistem ongkir',
-                    allowOutsideClick: false,
-                    didOpen: () => Swal.showLoading()
-                });
-
-                const searchTerm = subdistrict ? `${subdistrict} ${cityName}`.trim() : cityName;
-                const destInput = document.getElementById('destinationSearch');
-                if (destInput) {
-                    destInput.value = searchTerm;
-                    await autoSearchDestination(searchTerm, cityName);
-                }
-            }
-        };
-
-        modalEl.addEventListener('hidden.bs.modal', onModalHidden);
-
-        if (bs && bs.Modal) {
-            const bsModal = bs.Modal.getInstance(modalEl);
-            if (bsModal) {
-                bsModal.hide();
-            } else {
-                // Fallback manual jika instance tidak ditemukan
-                modalEl.classList.remove('show');
-                modalEl.style.display = 'none';
-                onModalHidden();
-            }
-        } else {
-            // Fallback manual jika bootstrap tidak terdeteksi
-            modalEl.classList.remove('show');
-            modalEl.style.display = 'none';
-            onModalHidden();
-        }
-    } else {
-        // Fallback jika elemen modal tidak ada sama sekali
-        if (subdistrict || cityName) {
-            const searchTerm = subdistrict ? `${subdistrict} ${cityName}`.trim() : cityName;
-            autoSearchDestination(searchTerm, cityName);
+        const searchTerm = subdistrict ? `${subdistrict} ${cityName}`.trim() : cityName;
+        const destInput = document.getElementById('destinationSearch');
+        if (destInput) {
+            destInput.value = searchTerm;
+            await autoSearchDestination(searchTerm, cityName);
         }
     }
 }
@@ -1080,7 +1041,7 @@ async function autoSearchDestination(keyword, fallbackKeyword = null) {
 
         // Helper untuk melepaskan scroll body secara paksa demi menghindari bug stuck scroll
         const forceUnlockScroll = () => {
-            document.body.classList.remove('modal-open');
+            document.body.classList.remove('modal-open', 'overflow-y-hidden');
             document.body.style.overflow = '';
             document.body.style.paddingRight = '';
         };
@@ -1444,7 +1405,10 @@ document.getElementById('checkoutForm')?.addEventListener('submit', function(e) 
 
     // Semua validasi lolos — form submit normal ke halaman pembayaran
 });
+    }
 
-}); // End of DOMContentLoaded
+    initCheckout();
+    document.addEventListener('livewire:navigated', initCheckout);
+})();
 </script>
 @endpush

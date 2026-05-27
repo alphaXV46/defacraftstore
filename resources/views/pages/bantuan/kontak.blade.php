@@ -9,61 +9,63 @@
     .custom-div-icon { font-size: 30px; display: flex; align-items: center; justify-content: center; background: none; border: none; }
 </style>
 @endpush
+
 @section('content')
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card shadow-sm border-0" style="border-radius: 16px;">
-                <div class="card-body p-4 p-md-5">
-                    <h2 class="fw-bold mb-2" style="color: #4A3F5C;">Kontak Kami</h2>
-                    <p class="text-muted mb-4">Ada pertanyaan? Kami siap membantu Anda kapan saja.</p>
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-2xl shadow-soft-md border border-slate-100 overflow-hidden">
+        <div class="p-6 md:p-10">
+            <h2 class="text-3xl font-extrabold font-display text-[#4A3F5C] mb-2">Kontak Kami</h2>
+            <p class="text-slate-500 mb-8">Ada pertanyaan? Kami siap membantu Anda kapan saja.</p>
 
-                    <div class="row g-4 mb-4">
-                        <div class="col-md-4">
-                            <div class="p-3 border rounded-3 text-center h-100">
-                                <div style="font-size: 2rem;"><i class="fas fa-map-marker-alt"></i></div>
-                                <h6 class="fw-bold mt-2 mb-1">Lokasi</h6>
-                                <p class="text-muted mb-0" style="font-size: 0.9rem;">Bogor, Jawa Barat, Indonesia</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="p-3 border rounded-3 text-center h-100">
-                                <div style="font-size: 2rem;"><i class="fas fa-envelope"></i></div>
-                                <h6 class="fw-bold mt-2 mb-1">Email</h6>
-                                <a href="mailto:dendyfadhlullah46@gmail.com" class="text-muted text-decoration-none" style="font-size: 0.9rem; word-break: break-all;">dendyfadhlullah46@gmail.com</a>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="p-3 border rounded-3 text-center h-100">
-                                <div style="font-size: 2rem;"><i class="fas fa-mobile-alt"></i></div>
-                                <h6 class="fw-bold mt-2 mb-1">WhatsApp</h6>
-                                <a href="https://wa.me/6285658080575" target="_blank" class="text-muted text-decoration-none" style="font-size: 0.9rem;">+62 856-5808-0575</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="p-3 rounded-3 mb-4" style="background: #f8f9fa;">
-                        <p class="mb-1 fw-bold" style="font-size: 0.9rem;">⏰ Jam Operasional</p>
-                        <p class="text-muted mb-0" style="font-size: 0.9rem;">Senin – Sabtu, pukul 08.00 – 17.00 WIB</p>
-                    </div>
-
-                    <div id="contactMap"></div>
-                    <div class="mt-2 mb-4 text-center">
-                        <small class="text-muted"><i class="fas fa-map-marker-alt"></i> Bogor, Jawa Barat, Indonesia</small>
-                    </div>
-                    <a href="https://wa.me/6285658080575" target="_blank"
-                       class="btn btn-success d-inline-flex align-items-center gap-2 px-4 py-2 fw-bold rounded-pill">
-                        <i class="fab fa-whatsapp"></i> Chat via WhatsApp
-                    </a>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Lokasi -->
+                <div class="p-5 border border-slate-200 hover:border-amber-300 rounded-2xl text-center flex flex-col items-center justify-center transition-all duration-300 bg-white shadow-soft-sm">
+                    <div class="text-3xl text-amber-500 mb-3"><i class="fas fa-map-marker-alt"></i></div>
+                    <h6 class="font-bold text-slate-800 mb-2">Lokasi</h6>
+                    <p class="text-slate-500 text-sm leading-relaxed">Bogor, Jawa Barat, Indonesia</p>
                 </div>
+                <!-- Email -->
+                <div class="p-5 border border-slate-200 hover:border-amber-300 rounded-2xl text-center flex flex-col items-center justify-center transition-all duration-300 bg-white shadow-soft-sm">
+                    <div class="text-3xl text-amber-500 mb-3"><i class="fas fa-envelope"></i></div>
+                    <h6 class="font-bold text-slate-800 mb-2">Email</h6>
+                    <a href="mailto:dendyfadhlullah46@gmail.com" class="text-slate-500 hover:text-amber-500 text-sm leading-relaxed break-all transition-colors duration-200">dendyfadhlullah46@gmail.com</a>
+                </div>
+                <!-- WhatsApp -->
+                <div class="p-5 border border-slate-200 hover:border-amber-300 rounded-2xl text-center flex flex-col items-center justify-center transition-all duration-300 bg-white shadow-soft-sm">
+                    <div class="text-3xl text-amber-500 mb-3"><i class="fas fa-mobile-alt"></i></div>
+                    <h6 class="font-bold text-slate-800 mb-2">WhatsApp</h6>
+                    <a href="https://wa.me/6285658080575" target="_blank" class="text-slate-500 hover:text-amber-500 text-sm leading-relaxed transition-colors duration-200">+62 856-5808-0575</a>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-3 mb-8">
+                <span class="text-amber-500 text-lg">⏰</span>
+                <div>
+                    <span class="font-bold text-slate-800 text-sm block">Jam Operasional</span>
+                    <span class="text-slate-500 text-xs">Senin – Sabtu, pukul 08.00 – 17.00 WIB</span>
+                </div>
+            </div>
+
+            <div id="contactMap"></div>
+            <div class="mt-3 mb-8 text-center">
+                <small class="text-slate-400 flex items-center justify-center gap-1.5 text-xs"><i class="fas fa-map-marker-alt text-amber-500"></i> Bogor, Jawa Barat, Indonesia</small>
+            </div>
+            
+            <div class="text-center">
+                <a href="https://wa.me/6285658080575" target="_blank"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-full transition-all duration-300 shadow-soft-sm">
+                    <i class="fab fa-whatsapp text-lg"></i> Chat via WhatsApp
+                </a>
             </div>
         </div>
     </div>
 </div>
+
 @push('scripts')
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script data-navigate-once>
-    document.addEventListener('livewire:navigated', function() {
+(function() {
+    function initKontak() {
         const mapEl = document.getElementById('contactMap');
         if (!mapEl) return;
         const STORE_LATLNG = [-6.5971, 106.8060];
@@ -121,7 +123,11 @@
         setTimeout(() => {
             map.invalidateSize();
         }, 500);
-    });
+    }
+
+    initKontak();
+    document.addEventListener('livewire:navigated', initKontak);
+})();
 </script>
 @endpush
 @endsection

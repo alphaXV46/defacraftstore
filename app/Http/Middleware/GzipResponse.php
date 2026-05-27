@@ -17,6 +17,21 @@ class GzipResponse
     {
         $response = $next($request);
 
+        // Skip Livewire requests (wire:navigate SPA & Livewire AJAX updates)
+        // karena Livewire tidak bisa memproses response HTML/JSON yang sudah di-gzip
+        if (
+            $request->hasHeader('X-Livewire') ||
+            $request->hasHeader('X-Navigate') ||
+            $request->is('livewire/*') ||
+            (
+                str_contains($request->header('X-Requested-With', ''), 'XMLHttpRequest') &&
+                str_contains($request->header('Accept', ''), 'text/html')
+            )
+        ) {
+            return $response;
+        }
+
+
         // Hanya kompres jika browser mendukung gzip dan response bukan file download
         if (
             extension_loaded('zlib') &&

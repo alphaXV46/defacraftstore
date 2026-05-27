@@ -3,53 +3,51 @@
 @section('title', 'Cara Pemesanan - DefaCraftStore')
 
 @section('content')
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card shadow-sm border-0" style="border-radius: 16px;">
-                <div class="card-body p-4 p-md-5">
-                    <h2 class="fw-bold mb-4" style="color: #4A3F5C;">Panduan Cara Pemesanan</h2>
-                    
-                    <p class="mb-4">Berbelanja Blind Box & Action Figure favorit Anda di DefaCraftStore sangatlah mudah dan cepat. Ikuti langkah-langkah praktis berikut:</p>
-                    
-                    <div class="d-flex align-items-start mb-3">
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 35px; height: 35px; font-weight: bold;">1</div>
-                        <div class="ms-3">
-                            <h5 class="fw-bold mb-1">Cari Produk</h5>
-                            <p class="text-muted">Jelajahi koleksi Blind Box & Figure impian Anda melalui menu navigasi atau halaman <a href="{{ route('produk.index') }}">Semua Produk</a>.</p>
-                        </div>
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-2xl shadow-soft-md border border-slate-100 overflow-hidden">
+        <div class="p-6 md:p-10">
+            <h2 class="text-3xl font-extrabold font-display text-[#4A3F5C] mb-6">Panduan Cara Pemesanan</h2>
+            
+            <p class="text-slate-600 mb-8 leading-relaxed">Berbelanja Blind Box & Action Figure favorit Anda di DefaCraftStore sangatlah mudah dan cepat. Ikuti langkah-langkah praktis berikut:</p>
+            
+            <div class="space-y-6">
+                <div class="flex items-start gap-4">
+                    <div class="bg-amber-500 text-white rounded-full flex items-center justify-center flex-shrink-0 w-9 h-9 font-bold shadow-soft-sm">1</div>
+                    <div>
+                        <h5 class="font-bold text-slate-800 text-lg mb-1">Cari Produk</h5>
+                        <p class="text-slate-500 text-sm leading-relaxed">Jelajahi koleksi Blind Box & Figure impian Anda melalui menu navigasi atau halaman <a href="{{ route('produk.index') }}" class="text-amber-500 hover:text-amber-600 font-semibold underline">Semua Produk</a>.</p>
                     </div>
+                </div>
 
-                    <div class="d-flex align-items-start mb-3">
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 35px; height: 35px; font-weight: bold;">2</div>
-                        <div class="ms-3">
-                            <h5 class="fw-bold mb-1">Masukkan ke Keranjang</h5>
-                            <p class="text-muted">Pilih produk yang Anda sukai, lalu klik tombol "Masukkan Keranjang". Anda juga bisa langsung menekan tombol Beli Langsung jika hanya membeli satu item.</p>
-                        </div>
+                <div class="flex items-start gap-4">
+                    <div class="bg-amber-500 text-white rounded-full flex items-center justify-center flex-shrink-0 w-9 h-9 font-bold shadow-soft-sm">2</div>
+                    <div>
+                        <h5 class="font-bold text-slate-800 text-lg mb-1">Masukkan ke Keranjang</h5>
+                        <p class="text-slate-500 text-sm leading-relaxed">Pilih produk yang Anda sukai, lalu klik tombol "Masukkan Keranjang". Anda juga bisa langsung menekan tombol Beli Langsung jika hanya membeli satu item.</p>
                     </div>
+                </div>
 
-                    <div class="d-flex align-items-start mb-3">
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 35px; height: 35px; font-weight: bold;">3</div>
-                        <div class="ms-3">
-                            <h5 class="fw-bold mb-1">Checkout & Pengiriman</h5>
-                            <p class="text-muted">Buka Keranjang Anda, centang produk yang akan dibeli, lalu klik "Checkout". Isi alamat pengiriman Anda secara detail dan pilih kurir pengiriman (JNE, POS, atau TIKI).</p>
-                        </div>
+                <div class="flex items-start gap-4">
+                    <div class="bg-amber-500 text-white rounded-full flex items-center justify-center flex-shrink-0 w-9 h-9 font-bold shadow-soft-sm">3</div>
+                    <div>
+                        <h5 class="font-bold text-slate-800 text-lg mb-1">Checkout & Pengiriman</h5>
+                        <p class="text-slate-500 text-sm leading-relaxed">Buka Keranjang Anda, centang produk yang akan dibeli, lalu klik "Checkout". Isi alamat pengiriman Anda secara detail dan pilih kurir pengiriman (JNE, POS, atau TIKI).</p>
                     </div>
+                </div>
 
-                    <div class="d-flex align-items-start mb-3">
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 35px; height: 35px; font-weight: bold;">4</div>
-                        <div class="ms-3">
-                            <h5 class="fw-bold mb-1">Selesaikan Pembayaran</h5>
-                            <p class="text-muted">Pilih metode pembayaran melalui platform aman Midtrans (Virtual Account, E-Wallet, atau QRIS). Segera selesaikan pembayaran sebelum batas waktu berakhir.</p>
-                        </div>
+                <div class="flex items-start gap-4">
+                    <div class="bg-amber-500 text-white rounded-full flex items-center justify-center flex-shrink-0 w-9 h-9 font-bold shadow-soft-sm">4</div>
+                    <div>
+                        <h5 class="font-bold text-slate-800 text-lg mb-1">Selesaikan Pembayaran</h5>
+                        <p class="text-slate-500 text-sm leading-relaxed">Pilih metode pembayaran melalui platform aman Midtrans (Virtual Account, E-Wallet, atau QRIS). Segera selesaikan pembayaran sebelum batas waktu berakhir.</p>
                     </div>
+                </div>
 
-                    <div class="d-flex align-items-start">
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 35px; height: 35px; font-weight: bold;">5</div>
-                        <div class="ms-3">
-                            <h5 class="fw-bold mb-1">Pesanan Diproses</h5>
-                            <p class="text-muted">Voila! Pesanan Anda sedang kami proses dan segera kami kirim ke alamat Anda. Anda dapat melacak status pesanan di halaman "Riwayat Transaksi".</p>
-                        </div>
+                <div class="flex items-start gap-4">
+                    <div class="bg-amber-500 text-white rounded-full flex items-center justify-center flex-shrink-0 w-9 h-9 font-bold shadow-soft-sm">5</div>
+                    <div>
+                        <h5 class="font-bold text-slate-800 text-lg mb-1">Pesanan Diproses</h5>
+                        <p class="text-slate-500 text-sm leading-relaxed">Voila! Pesanan Anda sedang kami proses dan segera kami kirim ke alamat Anda. Anda dapat melacak status pesanan di halaman "Riwayat Transaksi".</p>
                     </div>
                 </div>
             </div>
