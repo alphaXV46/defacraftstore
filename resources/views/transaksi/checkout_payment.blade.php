@@ -45,7 +45,7 @@
         <div id="cek-status-result" class="w-full text-left" style="display:none;"></div>
 
         <div class="mt-8">
-            <a href="{{ route('transaksi.show', $transaksi->id) }}" class="inline-flex items-center gap-1.5 text-xs text-indigo-500 hover:text-indigo-600 hover:underline no-underline font-semibold">
+            <a href="{{ route('transaksi.show', $transaksi) }}" class="inline-flex items-center gap-1.5 text-xs text-indigo-500 hover:text-indigo-600 hover:underline no-underline font-semibold">
                 <x-heroicon-o-eye class="w-4 h-4" />
                 <span>Lihat Detail Pesanan</span>
             </a>
@@ -58,7 +58,7 @@
 <script type="text/javascript">
     const payButton = document.getElementById('pay-button');
     const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
-    const checkStatusUrl = "{{ route('transaksi.check.status', $transaksi->id) }}";
+    const checkStatusUrl = "{{ route('transaksi.check.status', $transaksi) }}";
 
     function triggerSnap() {
         window.snap.pay('{{ $snapToken }}', {
@@ -107,7 +107,7 @@
                 resultDiv.innerHTML = '<div class="bg-emerald-50 border border-emerald-100 text-emerald-700 rounded-2xl p-4 text-xs flex items-start gap-2"><svg class="w-4 h-4 text-emerald-500 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Pembayaran berhasil! Mengalihkan ke halaman sukses...</span></div>';
                 resultDiv.style.display = 'block';
                 setTimeout(() => {
-                    window.location.href = "{{ route('transaksi.success', $transaksi->id) }}";
+                    window.location.href = "{{ route('transaksi.success', $transaksi) }}";
                 }, 1500);
             } else {
                 resultDiv.innerHTML = '<div class="bg-amber-50 border border-amber-100 text-amber-700 rounded-2xl p-4 text-xs flex items-start gap-2"><svg class="w-4 h-4 text-amber-500 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Status: <strong class="font-bold">' + (data.status ?? 'pending') + '</strong>. Jika sudah bayar, silakan tunggu sebentar lalu coba lagi.</span></div>';

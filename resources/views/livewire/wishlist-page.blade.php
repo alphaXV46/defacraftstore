@@ -69,7 +69,7 @@
                         </span>
                         
                         <h3 class="font-display font-extrabold text-sm text-gray-800 hover:text-indigo-650 transition-colors duration-200 line-clamp-2 mb-2">
-                            <a href="{{ route('produk.show', $item->produk_id) }}" wire:navigate class="no-underline text-inherit">{{ $item->produk->nama }}</a>
+                            <a href="{{ route('produk.show', $item->produk) }}" wire:navigate class="no-underline text-inherit">{{ $item->produk->nama }}</a>
                         </h3>
                         
                         <p class="text-xs text-slate-450 line-clamp-2 mb-4 flex-grow">
@@ -97,7 +97,7 @@
                                 </button>
                             @endif
                             
-                            <a href="{{ route('produk.show', $item->produk_id) }}" wire:navigate class="w-full inline-flex items-center justify-center gap-2 border border-gray-300 hover:bg-slate-50 text-slate-600 font-semibold py-2.5 rounded-full transition-all duration-300 no-underline text-xs shadow-soft-sm">
+                            <a href="{{ route('produk.show', $item->produk) }}" wire:navigate class="w-full inline-flex items-center justify-center gap-2 border border-gray-300 hover:bg-slate-50 text-slate-600 font-semibold py-2.5 rounded-full transition-all duration-300 no-underline text-xs shadow-soft-sm">
                                 <span>Lihat Detail</span>
                             </a>
                         </div>

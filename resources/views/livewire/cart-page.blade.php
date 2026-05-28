@@ -77,7 +77,7 @@
                                     <!-- Details -->
                                     <div class="flex-grow min-w-0">
                                         <h3 class="font-display font-bold text-base text-gray-800 hover:text-indigo-600 transition-colors duration-250 truncate">
-                                            <a href="{{ route('produk.show', $item->produk_id) }}" wire:navigate class="no-underline text-inherit">{{ $item->produk->nama }}</a>
+                                            <a href="{{ route('produk.show', $item->produk) }}" wire:navigate class="no-underline text-inherit">{{ $item->produk->nama }}</a>
                                         </h3>
                                         <div class="flex flex-wrap items-center gap-2 mt-1">
                                             <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-650 border border-slate-200/50">

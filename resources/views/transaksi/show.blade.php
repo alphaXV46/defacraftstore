@@ -149,7 +149,7 @@
                                         Silakan konfirmasi bahwa barang sudah Anda terima dengan kondisi baik. Setelah dikonfirmasi, status pesanan akan diselesaikan secara permanen.
                                     </p>
                                 </div>
-                                <form action="{{ route('transaksi.received', $transaksi->id) }}" method="POST" id="formDiterima" class="m-0 flex-shrink-0">
+                                <form action="{{ route('transaksi.received', $transaksi) }}" method="POST" id="formDiterima" class="m-0 flex-shrink-0">
                                     @csrf
                                     <button type="button" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-5 rounded-full border-0 cursor-pointer text-xs shadow-soft transition-transform hover:-translate-y-0.5" x-on:click="$dispatch('open-modal', 'modalKonfirmasi')">
                                         <x-heroicon-o-check-circle class="w-4 h-4" />
@@ -208,7 +208,7 @@
                                         Rp {{ number_format($detail->subtotal, 0, ',', '.') }}
                                     </span>
                                     @if($transaksi->status === 'completed' && $detail->produk)
-                                        <a href="{{ route('produk.show', $detail->produk_id) }}" wire:navigate class="inline-flex items-center gap-1 border border-gray-300 hover:bg-slate-50 text-slate-655 font-semibold py-1.5 px-3.5 rounded-full text-[11px] no-underline shadow-soft-sm transition-colors">
+                                        <a href="{{ route('produk.show', $detail->produk) }}" wire:navigate class="inline-flex items-center gap-1 border border-gray-300 hover:bg-slate-50 text-slate-655 font-semibold py-1.5 px-3.5 rounded-full text-[11px] no-underline shadow-soft-sm transition-colors">
                                             <span>Beli Lagi</span>
                                         </a>
                                     @endif
@@ -328,7 +328,7 @@
                         <span>Bayar Sekarang</span>
                     </button>
                     
-                    <form action="{{ route('transaksi.check.status', $transaksi->id) }}" method="POST" class="m-0">
+                    <form action="{{ route('transaksi.check.status', $transaksi) }}" method="POST" class="m-0">
                         @csrf
                         <button type="submit" class="w-full inline-flex items-center justify-center gap-2 border border-indigo-205 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-600 font-bold py-3 px-6 rounded-full cursor-pointer text-xs transition-colors">
                             <x-heroicon-o-arrow-path class="w-4 h-4" />
@@ -339,7 +339,7 @@
 
                 {{-- Cancel order button --}}
                 @if($transaksi->status === 'pending' && !$transaksi->snap_token)
-                    <form action="{{ route('transaksi.cancel', $transaksi->id) }}" method="POST" class="m-0" onsubmit="return confirm('Yakin ingin membatalkan pesanan ini?')">
+                    <form action="{{ route('transaksi.cancel', $transaksi) }}" method="POST" class="m-0" onsubmit="return confirm('Yakin ingin membatalkan pesanan ini?')">
                         @csrf
                         <button type="submit" class="w-full inline-flex items-center justify-center gap-2 border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 font-bold py-3 px-6 rounded-full cursor-pointer text-xs transition-colors">
                             <x-heroicon-o-x-circle class="w-4 h-4" />

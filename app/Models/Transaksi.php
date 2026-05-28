@@ -21,6 +21,7 @@ class Transaksi extends Model
 
         protected $fillable = [
         // Field lama
+        'uuid',
         'user_id',
         'total_harga',
         'metode_pembayaran',
@@ -49,6 +50,18 @@ class Transaksi extends Model
         'latitude',
         'longitude',
     ];
+
+    public function getRouteKeyName()
+    {
+        return 'uuid';
+    }
+
+    protected static function booted()
+    {
+        static::creating(function ($transaksi) {
+            $transaksi->uuid = (string) \Illuminate\Support\Str::uuid();
+        });
+    }
 
     protected $casts = [
         'paid_at'       => 'datetime',

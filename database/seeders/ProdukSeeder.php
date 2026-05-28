@@ -6,6 +6,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Carbon\Carbon;
+use Illuminate\Support\Str;
 
 class ProdukSeeder extends Seeder
 {
@@ -54,7 +55,7 @@ class ProdukSeeder extends Seeder
         }
 
         // 2. Seed Tabel Produk terasosiasi dengan Kategori
-        DB::table('produk')->insert([
+        $produks = [
             // --- BONEKA ---
             [
                 'nama' => 'Nanci Premium 1',
@@ -203,6 +204,12 @@ class ProdukSeeder extends Seeder
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
-        ]);
+        ];
+
+        foreach ($produks as &$produk) {
+            $produk['slug'] = Str::slug($produk['nama']);
+        }
+
+        DB::table('produk')->insert($produks);
     }
 }

@@ -181,7 +181,7 @@ public function store(Request $request)
             'updated_at'  => now(),
         ]);
 
-        $redirectUrl = route('transaksi.success', $transaksi->id);
+        $redirectUrl = route('transaksi.success', $transaksi->uuid);
 
         if ($request->ajax()) {
             \Log::info('10. RETURN JSON');
@@ -191,7 +191,7 @@ public function store(Request $request)
             ]);
         }
 
-        return redirect()->route('transaksi.success', $transaksi->id)
+        return redirect()->route('transaksi.success', $transaksi->uuid)
             ->with('success', 'Pesanan COD berhasil dibuat!');
     }
 
@@ -227,7 +227,7 @@ public function store(Request $request)
         if ($request->ajax()) {
             return response()->json([
                 'message'    => 'Pesanan dibuat, mengarahkan ke pembayaran...',
-                'redirect'   => route('transaksi.payment', $transaksi->id),
+                'redirect'   => route('transaksi.payment', $transaksi->uuid),
                 'snap_token' => $snapToken,
             ]);
         }
@@ -260,11 +260,17 @@ public function store(Request $request)
     // ---------------------------------------------------------------
     // Halaman sukses
     // ---------------------------------------------------------------
-    public function success($id = null)
+    public function success($param = null)
     {
-        $transaksi = $id
-            ? Transaksi::where('user_id', Auth::id())->findOrFail($id)
-            : null;
+        if ($param) {
+            if (is_numeric($param)) {
+                $transaksi = Transaksi::where('user_id', Auth::id())->findOrFail($param);
+                return redirect()->route('transaksi.success', $transaksi->uuid, 301);
+            }
+            $transaksi = Transaksi::where('user_id', Auth::id())->where('uuid', $param)->firstOrFail();
+        } else {
+            $transaksi = null;
+        }
 
         return view('transaksi.success', compact('transaksi'));
     }
@@ -288,27 +294,33 @@ public function store(Request $request)
         return view('transaksi.riwayat', compact('transaksi', 'semua', 'menunggu', 'selesai', 'batal'));
     }
 
-    public function received($id)
-{
-    $transaksi = Transaksi::where('user_id', Auth::id())->findOrFail($id);
+    public function received($uuid)
+    {
+        $transaksi = Transaksi::where('user_id', Auth::id())->where('uuid', $uuid)->firstOrFail();
 
-    if ($transaksi->status !== 'shipped') {
-        return back()->with('error', 'Status pesanan tidak valid.');
+        if ($transaksi->status !== 'shipped') {
+            return back()->with('error', 'Status pesanan tidak valid.');
+        }
+
+        $transaksi->update(['status' => Transaksi::STATUS_COMPLETED]);
+
+        return back()->with('success', 'Pesanan dikonfirmasi diterima. Terima kasih!');
     }
-
-    $transaksi->update(['status' => Transaksi::STATUS_COMPLETED]);
-
-    return back()->with('success', 'Pesanan dikonfirmasi diterima. Terima kasih!');
-}
 
     // ---------------------------------------------------------------
     // Detail satu transaksi
     // ---------------------------------------------------------------
-    public function show($id)
+    public function show($param)
     {
+        if (is_numeric($param)) {
+            $transaksi = Transaksi::where('user_id', Auth::id())->findOrFail($param);
+            return redirect()->route('transaksi.show', $transaksi->uuid, 301);
+        }
+
         $transaksi = Transaksi::where('user_id', Auth::id())
             ->with('details.produk')
-            ->findOrFail($id);
+            ->where('uuid', $param)
+            ->firstOrFail();
 
         return view('transaksi.show', compact('transaksi'));
     }
@@ -318,9 +330,9 @@ public function store(Request $request)
     // ---------------------------------------------------------------
     // User batalkan transaksi (hanya kalau masih pending & belum ke payment)
     // ---------------------------------------------------------------
-    public function cancel($id)
+    public function cancel($uuid)
     {
-        $transaksi = Transaksi::where('user_id', Auth::id())->findOrFail($id);
+        $transaksi = Transaksi::where('user_id', Auth::id())->where('uuid', $uuid)->firstOrFail();
 
         if ($transaksi->status !== Transaksi::STATUS_PENDING) {
             return back()->with('error', 'Transaksi tidak bisa dibatalkan.');
@@ -344,9 +356,9 @@ public function store(Request $request)
     // Sinkronisasi status pembayaran langsung dari Midtrans API
     // (solusi untuk webhook tidak diterima di environment lokal)
     // ---------------------------------------------------------------
-    public function checkStatus(Request $request, $id)
+    public function checkStatus(Request $request, $uuid)
     {
-        $transaksi = Transaksi::where('user_id', Auth::id())->findOrFail($id);
+        $transaksi = Transaksi::where('user_id', Auth::id())->where('uuid', $uuid)->firstOrFail();
 
         if (!$transaksi->order_id) {
             if ($request->wantsJson()) return response()->json(['error' => 'Order ID tidak ditemukan.'], 400);

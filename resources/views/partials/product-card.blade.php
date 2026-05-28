@@ -54,7 +54,7 @@
         
         <!-- Hover Overlay Buttons -->
         <div class="absolute inset-0 bg-indigo-950/80 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10">
-            <a href="{{ route('produk.show', $item->id) }}" wire:navigate class="w-11 h-11 bg-white hover:bg-brand hover:text-dark text-indigo-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-115 hover:rotate-[360deg] shadow-md no-underline" title="Lihat Detail">
+            <a href="{{ route('produk.show', $item) }}" wire:navigate class="w-11 h-11 bg-white hover:bg-brand hover:text-dark text-indigo-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-115 hover:rotate-[360deg] shadow-md no-underline" title="Lihat Detail">
                 <x-heroicon-o-eye class="w-5 h-5" />
             </a>
             @auth
@@ -91,7 +91,7 @@
                 <span>{{ $catName }}</span>
             </div>
             
-            <a href="{{ route('produk.show', $item->id) }}" wire:navigate class="no-underline block group-hover:text-brand-dark transition-colors duration-200">
+            <a href="{{ route('produk.show', $item) }}" wire:navigate class="no-underline block group-hover:text-brand-dark transition-colors duration-200">
                 <h3 class="font-display font-bold text-base text-gray-800 line-clamp-2 leading-tight mb-2 min-h-[40px]">{{ $item->nama }}</h3>
             </a>
             

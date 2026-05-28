@@ -14,8 +14,8 @@ class HomeController extends Controller
     {
         // Ambil 10 produk untuk ditampilkan di home, pilih kolom yang diperlukan saja
         // Gunakan caching selama 1 jam untuk mempercepat respon server
-        $produk = Cache::remember('home_products_v4', 3600, function() {
-            return Produk::select('id', 'nama', 'harga', 'gambar', 'kategori_id', 'harga_diskon')
+        $produk = Cache::remember('home_products_v5', 3600, function() {
+            return Produk::select('id', 'nama', 'slug', 'harga', 'gambar', 'kategori_id', 'harga_diskon')
                 ->where('status', 'published')
                 ->limit(8)
                 ->get();

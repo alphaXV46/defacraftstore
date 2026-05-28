@@ -10,6 +10,7 @@ class Produk extends Model
     
     protected $fillable = [
         'nama',
+        'slug',
         'kategori_id',
         'kategori', // Keeping this if needed as fallback, but kategori_id is the new standard
         'harga',
@@ -19,6 +20,27 @@ class Produk extends Model
         'gambar',
         'status'
     ];
+
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
+
+    protected static function booted()
+    {
+        static::saving(function ($produk) {
+            if (empty($produk->slug) || $produk->isDirty('nama')) {
+                $slug = \Illuminate\Support\Str::slug($produk->nama);
+                $originalSlug = $slug;
+                $count = 1;
+                while (static::where('slug', $slug)->where('id', '!=', $produk->id)->exists()) {
+                    $slug = $originalSlug . '-' . $count;
+                    $count++;
+                }
+                $produk->slug = $slug;
+            }
+        });
+    }
 
     // Helper untuk mengecek apakah sedang diskon
     public function getHargaFinalAttribute()

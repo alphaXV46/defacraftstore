@@ -265,7 +265,7 @@
                             case 'expired': $bgClass = 'bg-rose-50 text-rose-700 border border-rose-100'; break;
                         }
                     @endphp
-                    <a href="{{ route('transaksi.show', $order->id) }}" wire:navigate class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-white border border-slate-100 rounded-2xl shadow-soft-sm hover:shadow-soft-md hover:border-amber-200 transition duration-300 group">
+                    <a href="{{ route('transaksi.show', $order) }}" wire:navigate class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-white border border-slate-100 rounded-2xl shadow-soft-sm hover:shadow-soft-md hover:border-amber-200 transition duration-300 group">
                         <div class="flex items-center gap-3">
                             @if($firstDetail && $firstDetail->produk && $firstDetail->produk->gambar && file_exists(public_path('images/produk/' . $firstDetail->produk->gambar)))
                                 <img src="{{ asset('images/produk/' . $firstDetail->produk->gambar) }}" class="w-12 h-12 rounded-xl object-cover border border-slate-100 flex-shrink-0" alt="">

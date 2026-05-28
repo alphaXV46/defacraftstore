@@ -200,7 +200,7 @@
                                     <x-heroicon-o-credit-card class="w-4 h-4" />
                                     <span>Bayar</span>
                                 </button>
-                                <form action="{{ route('transaksi.check.status', $order->id) }}" method="POST" style="display:contents;">
+                                <form action="{{ route('transaksi.check.status', $order) }}" method="POST" style="display:contents;">
                                     @csrf
                                     <button type="submit" class="inline-flex items-center justify-center gap-1 border border-indigo-200 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-600 font-bold py-2 px-4 rounded-full cursor-pointer text-xs">
                                         <x-heroicon-o-arrow-path class="w-4 h-4" />
@@ -219,7 +219,7 @@
 
                             <!-- Order received confirmation -->
                             @if($order->status === 'shipped')
-                                <form action="{{ route('transaksi.received', $order->id) }}" method="POST" style="display:contents;" onsubmit="return confirm('Konfirmasi pesanan sudah diterima?')">
+                                <form action="{{ route('transaksi.received', $order) }}" method="POST" style="display:contents;" onsubmit="return confirm('Konfirmasi pesanan sudah diterima?')">
                                     @csrf
                                     <button type="submit" class="inline-flex items-center justify-center gap-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-4 rounded-full border-0 cursor-pointer text-xs">
                                         <x-heroicon-o-check-circle class="w-4 h-4" />
@@ -230,7 +230,7 @@
 
                             <!-- Cancel pending order -->
                             @if($order->status === 'pending' && !$order->snap_token)
-                                <form action="{{ route('transaksi.cancel', $order->id) }}" method="POST" style="display:contents;" onsubmit="return confirm('Yakin ingin membatalkan pesanan?')">
+                                <form action="{{ route('transaksi.cancel', $order) }}" method="POST" style="display:contents;" onsubmit="return confirm('Yakin ingin membatalkan pesanan?')">
                                     @csrf
                                     <button type="submit" class="inline-flex items-center justify-center border border-rose-200 hover:bg-rose-50 text-rose-600 font-bold py-2 px-4 rounded-full cursor-pointer text-xs">
                                         <span>Batalkan</span>
@@ -245,7 +245,7 @@
                                 </svg>
                             </a>
                             
-                            <a href="{{ route('transaksi.show', $order->id) }}" wire:navigate class="inline-flex items-center justify-center border border-gray-300 hover:bg-slate-100 text-slate-650 font-semibold py-2 px-4 rounded-full text-xs no-underline">
+                            <a href="{{ route('transaksi.show', $order) }}" wire:navigate class="inline-flex items-center justify-center border border-gray-300 hover:bg-slate-100 text-slate-650 font-semibold py-2 px-4 rounded-full text-xs no-underline">
                                 <span>Detail</span>
                             </a>
                         </div>

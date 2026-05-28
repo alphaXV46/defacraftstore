@@ -8,10 +8,14 @@ use Illuminate\Http\Request;
 
 class ProdukController extends Controller
 {
-    // Halaman detail produk
-    public function show($id)
+    public function show($param)
     {
-        $produk = Produk::where('status', 'published')->findOrFail($id);
+        if (is_numeric($param)) {
+            $produk = Produk::where('status', 'published')->findOrFail($param);
+            return redirect()->route('produk.show', $produk->slug, 301);
+        }
+
+        $produk = Produk::where('status', 'published')->where('slug', $param)->firstOrFail();
         
         $produkTerkait = Produk::where('kategori_id', $produk->kategori_id)
                             ->where('status', 'published')

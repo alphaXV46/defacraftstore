@@ -29,7 +29,7 @@ require __DIR__.'/auth.php';
 // =====================
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/produk', \App\Livewire\ProdukPage::class)->name('produk.index');
-Route::get('/produk/{id}', [ProdukController::class, 'show'])->name('produk.show');
+Route::get('/produk/{produk}', [ProdukController::class, 'show'])->name('produk.show');
 
 // =====================
 // HALAMAN STATIS (BANTUAN)
@@ -71,13 +71,13 @@ Route::middleware('auth')->group(function () {
     // Checkout & Transaksi
     Route::get('/checkout', [TransaksiController::class, 'checkout'])->name('transaksi.checkout');
     Route::post('/checkout', [TransaksiController::class, 'store'])->name('transaksi.store');
-    Route::get('/transaksi/success/{id?}', [TransaksiController::class, 'success'])->name('transaksi.success');
+    Route::get('/transaksi/success/{transaksi?}', [TransaksiController::class, 'success'])->name('transaksi.success');
     Route::get('/transaksi/riwayat', [TransaksiController::class, 'riwayat'])->name('transaksi.riwayat');
-    Route::get('/transaksi/{id}', [TransaksiController::class, 'show'])->name('transaksi.show');
-    Route::post('/transaksi/{id}/cancel', [TransaksiController::class, 'cancel'])->name('transaksi.cancel');
-    Route::post('/transaksi/{id}/received', [TransaksiController::class, 'received'])->name('transaksi.received');
-    Route::post('/transaksi/{id}/upload-bukti', [TransaksiController::class, 'uploadBukti'])->name('transaksi.upload.bukti');
-    Route::post('/transaksi/{id}/check-status', [TransaksiController::class, 'checkStatus'])->name('transaksi.check.status');
+    Route::get('/transaksi/{transaksi}', [TransaksiController::class, 'show'])->name('transaksi.show');
+    Route::post('/transaksi/{transaksi}/cancel', [TransaksiController::class, 'cancel'])->name('transaksi.cancel');
+    Route::post('/transaksi/{transaksi}/received', [TransaksiController::class, 'received'])->name('transaksi.received');
+    Route::post('/transaksi/{transaksi}/upload-bukti', [TransaksiController::class, 'uploadBukti'])->name('transaksi.upload.bukti');
+    Route::post('/transaksi/{transaksi}/check-status', [TransaksiController::class, 'checkStatus'])->name('transaksi.check.status');
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
